@@ -79,7 +79,7 @@ export const home = {
       accent: "and make sure they use it.",
     } as SplitHeading,
     sub: "I find the manual work, write down exactly what to build, build the AI automation and roll it out with your team. One person, from the first call to a system your team actually uses.",
-    secondaryCta: "try_live_demo →",
+    secondaryCta: "watch_the_demo →",
     metrics: [
       { label: "BEFORE", value: "15-30", unit: "MIN / ASSET", dot: "blue" },
       { label: "FIELDS_RIGHT", value: "90%", unit: "VOUNTAIN", dot: "purple" },
@@ -171,11 +171,11 @@ export const home = {
         link: { label: "read_case →", href: "/work/offer-compare" },
       },
       {
-        title: "BriefPilot · Live demo",
+        title: "BriefPilot · Demo",
         accent: "purple",
         body: "Photograph any official German letter. Get what it says, what to pay and the deadline in plain English, in about 30 seconds.",
         chips: [],
-        link: { label: "try_it_yourself →", href: "/demo/briefpilot" },
+        link: { label: "see_the_result →", href: "/demo/briefpilot" },
       },
     ] as {
       title: string;
@@ -556,14 +556,39 @@ export const demo = {
     bootTagline: "---- briefpilot / official German letters",
     h1: "Understand any official German letter in about 30 seconds.",
     sub: "Take a photo. Get what it says, what you need to pay or do, and the deadline, in plain English.",
-    sample: "Try it with a sample letter",
-    upload: "Upload your own",
-    video: "Watch the 60-second video",
+    video: "Watch the demo video",
     videoClose: "Close video",
+    proofLink: "See the result on a test letter ↓",
   },
   videoName: "BriefPilot reading a German letter",
+  proof: {
+    railLabel: "01_PROOF",
+    h2: "Result on a test letter",
+    intro: "A real reminder letter from a German tax office, run through BriefPilot.",
+    items: [
+      { label: "Letter type:", text: "finanzamt, 99% confidence." },
+      {
+        label: "Extracted fields:",
+        text: "sender, letter date, deadline (2026-12-10), amount (250.00) and § 152 AO are all correct, each linked back to the words in the scan. No field was flagged.",
+      },
+      {
+        label: "Explanation:",
+        text: "plain English, below the word limit, and the advice checker found no advice phrases.",
+      },
+      { label: "Checklist:", text: "\u201Csubmit the return\u201D is flagged urgent." },
+      { label: "Source highlight:", text: "clicking a field puts a box around it on the original scan." },
+      {
+        label: "One weaker field:",
+        text: "\u201Crequired actions\u201D shows as unverified (40%). It's a paraphrase, so it can't be matched to exact words in the letter. That's the app working as designed, not a fault.",
+        weak: true,
+      },
+    ] as { label: string; text: string; weak?: boolean }[],
+    resultCaption: "The result screen",
+    scanCaption: "The original scan, with each extracted value boxed",
+    openFull: "Open the full screenshot ↗",
+  },
   trust: {
-    railLabel: "01_TRUST",
+    railLabel: "02_TRUST",
     title: "Why you can trust the answer",
     items: [
       "Every value is traced to the exact words on the page. Anything it cannot trace is marked unverified.",
@@ -573,12 +598,10 @@ export const demo = {
       "Your letter is deleted after 24 hours.",
       "Built-in protection against hidden instructions inside documents.",
     ],
-    testedTitle: "Tested",
-    testedPlaceholder: "Evaluation results coming soon",
   },
   built: "Built from scratch, alone, in four sprints.",
   business: {
-    railLabel: "02_FOR_YOU",
+    railLabel: "03_FOR_YOU",
     h2: "What this means for your business",
     body: "The same approach works for any document your team reads and retypes: invoices, applications, contracts, delivery notes. Read it, show where every value came from, send anything unsure to a person.",
     closing: "Want this for your documents?",

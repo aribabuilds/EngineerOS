@@ -14,19 +14,21 @@ export default function VideoButton({
   src,
   poster,
   alt,
+  className = "btn-ghost",
 }: {
   label: string;
   closeLabel: string;
   src: string;
   poster: string;
   alt: string;
+  className?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   if (!src) {
     return (
-      <button type="button" aria-disabled="true" data-tip={shell.comingSoon} title={shell.comingSoon} className="btn-ghost is-disabled has-tip">
+      <button type="button" aria-disabled="true" data-tip={shell.comingSoon} title={shell.comingSoon} className={`${className} is-disabled has-tip`}>
         ▶ {label}
       </button>
     );
@@ -39,7 +41,7 @@ export default function VideoButton({
 
   return (
     <>
-      <button type="button" className="btn-ghost" onClick={() => ref.current?.showModal()}>
+      <button type="button" className={className} onClick={() => ref.current?.showModal()}>
         ▶ {label}
       </button>
       <dialog ref={ref} className="video-dialog" aria-label={alt} onClose={() => videoRef.current?.pause()}>
@@ -49,7 +51,7 @@ export default function VideoButton({
               {closeLabel} ✕
             </button>
           </div>
-          <video ref={videoRef} controls playsInline preload="none" poster={poster || undefined} className="w-full rounded-[12px]" style={{ aspectRatio: "9 / 19.5" }}>
+          <video ref={videoRef} controls playsInline preload="none" poster={poster || undefined} className="w-full rounded-[12px]" style={{ aspectRatio: "720 / 1488" }}>
             <source src={src} type={src.endsWith(".webm") ? "video/webm" : "video/mp4"} />
           </video>
         </div>
