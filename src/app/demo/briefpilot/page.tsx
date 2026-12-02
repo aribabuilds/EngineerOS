@@ -6,6 +6,7 @@ import GridFloor from "@/components/ui/GridFloor";
 import Section from "@/components/ui/Section";
 import AssetSlot from "@/components/ui/AssetSlot";
 import VideoButton from "@/components/demo/VideoButton";
+import Screenshot from "@/components/ui/Screenshot";
 import { ClosingCta } from "@/components/cases/CaseBits";
 
 export const metadata: Metadata = {
@@ -17,41 +18,6 @@ export const metadata: Metadata = {
 
 // The recording's own ratio (720×1488), so nothing in it is cropped.
 const VIDEO_RATIO = "720 / 1488";
-
-/**
- * A product screenshot shown at (close to) its native pixel size on a white
- * card, so the small UI text stays crisp. Clicking opens the full image.
- */
-function Shot({
-  src,
-  width,
-  height,
-  alt,
-  caption,
-  href,
-}: {
-  src: string;
-  width: number;
-  height: number;
-  alt: string;
-  caption: string;
-  href: string;
-}) {
-  return (
-    <figure>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block overflow-hidden rounded-[14px] border border-white/15 bg-white shadow-[0_20px_60px_-20px_rgba(168,85,247,.45)]"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
-      </a>
-      <figcaption className="mono mt-3 text-[13px] text-muted">{caption}</figcaption>
-    </figure>
-  );
-}
 
 export default function BriefPilotDemoPage() {
   const h = d.hero;
@@ -105,7 +71,7 @@ export default function BriefPilotDemoPage() {
 
           <div className="mt-12 grid items-start gap-12 lg:grid-cols-[minmax(0,660px)_minmax(0,1fr)] lg:gap-12">
             <div className="space-y-8">
-              <Shot
+              <Screenshot
                 src={shot.panel.src}
                 width={shot.panel.width}
                 height={shot.panel.height}
@@ -113,7 +79,7 @@ export default function BriefPilotDemoPage() {
                 caption={p.resultCaption}
                 href={shot.full}
               />
-              <Shot
+              <Screenshot
                 src={shot.scan.src}
                 width={shot.scan.width}
                 height={shot.scan.height}

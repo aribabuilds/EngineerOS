@@ -12,7 +12,18 @@ export const siteConfig = {
   timezone: "Europe/Berlin",
   assets: {
     vountainVisual: { src: "", alt: "vountain onboarding flow" },
-    offerCompareVisual: { src: "", poster: "", alt: "Offer Compare walkthrough" },
+    offerCompareVisual: {
+      src: "/video/offer-compare-walkthrough.mp4",
+      poster: "/video/offer-compare-poster.jpg",
+      alt: "Offer Compare walkthrough: three offers in, the comparison table, a value's source quote, statuses and a drafted follow-up email",
+    },
+    // Stills for the Offer Compare page. The popover crop is shown at native
+    // size so its text stays sharp; the full screenshot opens on click.
+    offerCompareStills: {
+      threeOffers: { src: "/offer-compare/three-offers.webp", width: 1920, height: 1080 },
+      tableFull: "/offer-compare/table-full.webp",
+      popover: { src: "/offer-compare/table-popover.png", width: 580, height: 560 },
+    },
     briefpilotVideo: {
       src: "/video/briefpilot-demo.mp4",
       poster: "/video/briefpilot-demo-poster.jpg",
