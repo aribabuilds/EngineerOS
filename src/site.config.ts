@@ -29,21 +29,23 @@ export const siteConfig = {
       popover: { src: "/offer-compare/table-popover.png", width: 580, height: 560 },
     },
     briefpilotVideo: {
-      src: "/video/briefpilot-demo.mp4",
-      poster: "/video/briefpilot-demo-poster.jpg",
-      alt: "BriefPilot reading a German letter",
+      src: "/work/briefpilot/briefpilot-demo.mp4",
+      poster: "/work/briefpilot/briefpilot-demo-poster.jpg",
+      alt: "BriefPilot reading a sample tax office letter: upload, plain English summary, task and extracted fields traced to the scan",
     },
-    // BriefPilot result on the Finanzamt test letter, cropped from one
-    // screenshot so its text shows at full size. The live "try it" flow is
-    // not offered on the site (it would spend API credit per visitor).
+    // The annotated result screen on the BriefPilot case study. Hotspot
+    // positions and texts live in /public/work/briefpilot/hotspots.json.
     briefpilotResult: {
-      panel: { src: "/briefpilot/result-panel.png", width: 660, height: 760 },
-      scan: { src: "/briefpilot/result-scan.png", width: 660, height: 500 },
-      full: "/briefpilot/result-full.webp",
-      alt: "BriefPilot result for a Finanzamt reminder letter: sender Finanzamt Berlin-Mitte, deadline 2026-12-10, amount 250.00 EUR, a plain English explanation, an urgent checklist item and the extracted fields with confidence scores.",
-      scanAlt: "The original German letter with the extracted values (sender, letter date, deadline, amount and § 152 AO) highlighted in the scan.",
+      src: "/work/briefpilot/result-screen.webp",
+      width: 660,
+      height: 1626,
+      alt: "BriefPilot result for a tax office reminder letter: sender Finanzamt Berlin-Mitte, deadline 2026-12-10, amount 250.00 EUR, a no-legal-advice notice, a plain English summary, an urgent task, extracted fields with a score each, the original scan with the values highlighted, the raw text and a delete button.",
     },
   },
+  // Live BriefPilot links stay empty for now: an empty URL shows a disabled
+  // "Coming soon" button. Evaluation numbers: while evalResult is empty, no
+  // accuracy figure is shown anywhere.
+  briefpilot: { liveUrl: "", sampleUrl: "", evalResult: "", evalCorrect: "", evalMadeUp: "" },
   testimonials: {
     thomas: "https://www.linkedin.com/in/thomas-janeke/",
     usama: "https://www.linkedin.com/in/muhammad-usama-rashid-9860b6118/",

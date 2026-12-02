@@ -7,6 +7,7 @@ import Nebula from "@/components/ui/Nebula";
 import Chips from "@/components/ui/Chips";
 import PrimaryCta from "@/components/ui/PrimaryCta";
 import QuoteCard from "@/components/ui/QuoteCard";
+import ConfigLink from "@/components/ui/ConfigLink";
 import CostCalculator from "@/components/home/CostCalculator";
 import PlanetGlyph from "@/components/home/PlanetGlyph";
 
@@ -133,10 +134,15 @@ export function ProofSection() {
                   <strong className="text-ink2">{w.roleLabel}</strong> {w.role}
                 </p>
               ) : null}
-              <div className="mt-auto pt-6">
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 pt-6">
                 <Link href={w.link.href} className="mono-link">
                   <span>{w.link.label}</span>
                 </Link>
+                {w.tryLink ? (
+                  <ConfigLink href={siteConfig.briefpilot[w.tryLink.config]} className="mono-link !text-[13px] !text-muted">
+                    <span>{w.tryLink.label}</span>
+                  </ConfigLink>
+                ) : null}
               </div>
             </article>
           ))}

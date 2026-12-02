@@ -3,11 +3,25 @@
 import { useEffect, useState } from "react";
 
 type Step = { title: string; note: string; kind: string };
-type Flow = { steps: Step[]; summary: string };
+type Flow = { steps: Step[]; summary: string; heading?: string };
 
-function FlowRow({ flow, bottleneckLabel, id, hidden }: { flow: Flow; bottleneckLabel: string; id: string; hidden?: boolean }) {
+function FlowRow({
+  flow,
+  bottleneckLabel,
+  id,
+  hidden,
+  numbered,
+}: {
+  flow: Flow;
+  bottleneckLabel: string;
+  id: string;
+  hidden?: boolean;
+  /** Sentence-length steps: numbered, regular weight. */
+  numbered?: boolean;
+}) {
   return (
     <div id={id} hidden={hidden}>
+      {flow.heading ? <h3 className="h3 mb-6">{flow.heading}</h3> : null}
       <ol className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-stretch">
         {flow.steps.map((s, i) => (
           <li key={s.title} className="flex flex-col items-center gap-2 lg:flex-1 lg:flex-row">
@@ -16,7 +30,14 @@ function FlowRow({ flow, bottleneckLabel, id, hidden }: { flow: Flow; bottleneck
                 s.kind === "bottleneck" ? "step-bottleneck" : s.kind === "auto" ? "step-auto" : ""
               }`}
             >
-              <p className="text-[17px] font-bold leading-snug text-ink">{s.title}</p>
+              {numbered ? (
+                <>
+                  <p className="mono text-[13px] font-semibold text-muted">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="mt-2 text-[16px] leading-snug text-ink2">{s.title}</p>
+                </>
+              ) : (
+                <p className="text-[17px] font-bold leading-snug text-ink">{s.title}</p>
+              )}
               {s.note ? (
                 <p
                   className={`mono mt-2 text-[12.5px] leading-relaxed ${
@@ -36,7 +57,7 @@ function FlowRow({ flow, bottleneckLabel, id, hidden }: { flow: Flow; bottleneck
           </li>
         ))}
       </ol>
-      <p className="mt-6 text-sec">{flow.summary}</p>
+      {flow.summary ? <p className="mt-6 text-sec">{flow.summary}</p> : null}
     </div>
   );
 }
@@ -52,7 +73,9 @@ export default function ProcessToggle({
   bottleneckLabel,
   asIs,
   toBe,
+  numbered = false,
 }: {
+  numbered?: boolean;
   label: string;
   asIsLabel: string;
   toBeLabel: string;
@@ -91,9 +114,9 @@ export default function ProcessToggle({
       ) : (
         <p className="mono mb-4 text-[14px] text-muted">{asIsLabel}</p>
       )}
-      <FlowRow id="flow-asis" flow={asIs} bottleneckLabel={bottleneckLabel} hidden={mounted && view !== "asis"} />
+      <FlowRow id="flow-asis" flow={asIs} bottleneckLabel={bottleneckLabel} hidden={mounted && view !== "asis"} numbered={numbered} />
       {!mounted ? <p className="mono mb-4 mt-10 text-[14px] text-muted">{toBeLabel}</p> : null}
-      <FlowRow id="flow-tobe" flow={toBe} bottleneckLabel={bottleneckLabel} hidden={mounted && view !== "tobe"} />
+      <FlowRow id="flow-tobe" flow={toBe} bottleneckLabel={bottleneckLabel} hidden={mounted && view !== "tobe"} numbered={numbered} />
     </div>
   );
 }
