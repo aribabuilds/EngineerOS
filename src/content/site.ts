@@ -452,6 +452,79 @@ export const vountain = {
     h2: "Built with data protection in mind",
     chips: ["EU hosting", "no images stored", "only the fields needed are kept"],
     visualName: "vountain onboarding flow",
+    // The walkthrough: steps copied word for word from Ariba's AI asset
+    // onboarding demo. `start` is the second in the video where each step
+    // begins, so the list can follow the video.
+    walkthrough: {
+      kicker: "AI asset onboarding",
+      note: "Re-created walkthrough with a sample valuation report.",
+      play: "Play the walkthrough",
+      stepsLabel: "Walkthrough steps",
+      steps: [
+        {
+          start: 0,
+          title: "Listing a vintage car",
+          body: ["Owners had to type every detail from a German valuation report by hand.", "That took 15 to 30 minutes per asset."],
+          strong: "15 to 30 minutes",
+        },
+        {
+          start: 3.0,
+          title: "Now they just upload the report",
+          body: ["The AI reads the document and finds the asset details on its own.", "Nothing to type."],
+        },
+        {
+          start: 8.9,
+          title: "Every field gets a confidence score",
+          legend: [
+            { label: "90% and up: sure", tone: "blue" },
+            { label: "70 to 89%: likely right", tone: "orange" },
+            { label: "Under 70%: not sure", tone: "pink" },
+          ],
+          body: ["The AI says how sure it is, so nobody has to blindly trust it."],
+        },
+        {
+          start: 14.6,
+          title: "How it decides",
+          checks: [
+            "Is the text clear and readable?",
+            "Was it found in the right place?",
+            "Does the format check out?",
+            "Does it fit the other fields?",
+            "How sure is the model itself?",
+          ],
+          rule: [
+            { lead: "Under 70%:", text: "re-read once. Still unsure? Hand it to the owner.", tone: "pink" },
+            { lead: "70% and up:", text: "accepted, then a final human check.", tone: "blue" },
+          ],
+          body: [],
+        },
+        {
+          start: 21.3,
+          title: "The owner fixes only what is flagged",
+          body: ["2 fields instead of 10.", "Everything else is already filled in."],
+          strong: "2 fields",
+        },
+        {
+          start: 28.4,
+          title: "A final human check",
+          body: ["The owner sees the full listing and confirms it matches the documents before anything goes live."],
+        },
+        {
+          start: 33.0,
+          title: "Ta-da. Asset posted.",
+          body: ["From 15 to 30 minutes of typing to upload, check, publish."],
+          strong: "upload, check, publish",
+        },
+      ] as {
+        start: number;
+        title: string;
+        body: string[];
+        strong?: string;
+        legend?: { label: string; tone: Accent }[];
+        checks?: string[];
+        rule?: { lead: string; text: string; tone: Accent }[];
+      }[],
+    },
   },
   outcome: {
     eyebrow: "// 05_OUTCOME",

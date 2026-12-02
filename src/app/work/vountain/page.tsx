@@ -7,12 +7,12 @@ import Section from "@/components/ui/Section";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Nebula from "@/components/ui/Nebula";
 import Chips from "@/components/ui/Chips";
-import AssetSlot from "@/components/ui/AssetSlot";
 import QuoteCard from "@/components/ui/QuoteCard";
 import PipelineLog from "@/components/cases/PipelineLog";
 import StageRail from "@/components/cases/StageRail";
 import ProcessToggle from "@/components/cases/ProcessToggle";
 import ThresholdSlider from "@/components/cases/ThresholdSlider";
+import Walkthrough from "@/components/cases/Walkthrough";
 import { ClosingCta, SmallPrint, StatCard } from "@/components/cases/CaseBits";
 
 export const metadata: Metadata = {
@@ -132,14 +132,19 @@ export default function VountainPage() {
             {v.deliver.h2}
           </h2>
           <Chips items={v.deliver.chips} className="mt-8" />
-          <AssetSlot
-            kind="image"
-            src={siteConfig.assets.vountainVisual.src}
-            alt={siteConfig.assets.vountainVisual.alt}
-            name={v.deliver.visualName}
-            ratio="16 / 9"
-            className="mt-10"
-          />
+          <div className="mt-12">
+            <Walkthrough
+              src={siteConfig.assets.vountainVisual.src}
+              poster={siteConfig.assets.vountainVisual.poster}
+              alt={siteConfig.assets.vountainVisual.alt}
+              kicker={v.deliver.walkthrough.kicker}
+              note={v.deliver.walkthrough.note}
+              play={v.deliver.walkthrough.play}
+              stepsLabel={v.deliver.walkthrough.stepsLabel}
+              steps={v.deliver.walkthrough.steps}
+              ratio="390 / 844"
+            />
+          </div>
         </div>
       </Section>
 

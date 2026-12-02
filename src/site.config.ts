@@ -11,7 +11,11 @@ export const siteConfig = {
   location: "Siegen, Germany",
   timezone: "Europe/Berlin",
   assets: {
-    vountainVisual: { src: "", alt: "vountain onboarding flow" },
+    vountainVisual: {
+      src: "/work/vountain/onboarding-walkthrough.mp4",
+      poster: "/work/vountain/onboarding-walkthrough-poster.jpg",
+      alt: "Walkthrough of the vountain asset onboarding app: a valuation report is uploaded, ten fields are filled in with confidence scores, two unsure fields are checked by the owner, and the listing is published.",
+    },
     offerCompareVisual: {
       src: "/video/offer-compare-walkthrough.mp4",
       poster: "/video/offer-compare-poster.jpg",
