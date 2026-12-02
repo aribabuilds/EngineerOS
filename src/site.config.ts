@@ -13,9 +13,22 @@ export const siteConfig = {
   assets: {
     vountainVisual: { src: "", alt: "vountain onboarding flow" },
     offerCompareVisual: { src: "", poster: "", alt: "Offer Compare walkthrough" },
-    briefpilotVideo: { src: "", poster: "", alt: "BriefPilot reading a German letter" },
+    briefpilotVideo: {
+      src: "/video/briefpilot-demo.mp4",
+      poster: "/video/briefpilot-demo-poster.jpg",
+      alt: "BriefPilot reading a German letter",
+    },
+    // BriefPilot result on the Finanzamt test letter, cropped from one
+    // screenshot so its text shows at full size. The live "try it" flow is
+    // not offered on the site (it would spend API credit per visitor).
+    briefpilotResult: {
+      panel: { src: "/briefpilot/result-panel.png", width: 660, height: 760 },
+      scan: { src: "/briefpilot/result-scan.png", width: 660, height: 500 },
+      full: "/briefpilot/result-full.webp",
+      alt: "BriefPilot result for a Finanzamt reminder letter: sender Finanzamt Berlin-Mitte, deadline 2026-12-10, amount 250.00 EUR, a plain English explanation, an urgent checklist item and the extracted fields with confidence scores.",
+      scanAlt: "The original German letter with the extracted values (sender, letter date, deadline, amount and § 152 AO) highlighted in the scan.",
+    },
   },
-  briefpilot: { liveUrl: "", sampleUrl: "", evalResult: "" },
   testimonials: {
     thomas: "https://www.linkedin.com/in/thomas-janeke/",
     usama: "https://www.linkedin.com/in/muhammad-usama-rashid-9860b6118/",
