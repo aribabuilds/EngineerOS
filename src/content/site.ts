@@ -20,9 +20,9 @@ export const meta = {
   vountainTitle: "vountain case study · Ariba Anjum",
   vountainDescription:
     "From 15 to 30 minutes of typing to upload and confirm: an AI document workflow for vountain GmbH, from problem to working system.",
-  offerCompareTitle: "Offer Compare case study · Ariba Anjum",
+  offerCompareTitle: "Offer Compare · Ariba Anjum",
   offerCompareDescription:
-    "Three messy venue offers. One comparison a planner can trust. 75 of 75 values correct.",
+    "Three messy venue offers in, one comparison a planner can trust out. The AI reads the documents, plain rules check every value.",
   demoTitle: "BriefPilot demo · Ariba Anjum",
   demoDescription:
     "Understand any official German letter in about 30 seconds. Take a photo, get what it says, what to pay or do, and the deadline.",
@@ -473,79 +473,227 @@ export const vountain = {
 
 export const offerCompare = {
   hero: {
-    railLabel: "00_MISSION_LOG",
+    railLabel: "00_OVERVIEW",
     bootCommand: "> MISSION_LOG.OPEN()",
     bootTagline: "---- case 02 / Offer Compare, event planning",
-    terminalLabel: "~/offer-compare · bash",
-    terminal: [
-      { text: "$ compare --offers=3 --languages=de,en", kind: "cmd" },
-      { text: "  [✓] hotel PDF (German) ......... read", kind: "ok" },
-      { text: "  [✓] email (English) ............ read", kind: "ok" },
-      { text: "  [✓] price table (mixed) ........ read", kind: "ok" },
-      { text: "  [✓] values checked ............. 75/75", kind: "ok" },
-      { text: "  [i] cost per run ............... ~$0.12", kind: "info" },
-    ] as TerminalLine[],
-    terminalDone: "$ ready.",
-    h1: { lead: "Three messy venue offers. One comparison", accent: "a planner can trust." } as SplitHeading,
-    facts: [
-      "For: corporate event planners",
-      "Working demo on realistic sample offers",
-      "Built in one day",
-      "75 of 75 values correct",
-    ],
-    metrics: [
-      { label: "VALUES_CORRECT", value: "75/75", unit: "", dot: "blue" },
-      { label: "WRONG_TRUSTED", value: "0", unit: "", dot: "purple" },
-      { label: "PLANTED_ERRORS", value: "0 of 86", unit: "TRUSTED", dot: "pink" },
-      { label: "COST", value: "~$0.12", unit: "PER RUN", dot: "orange" },
-    ] as Metric[],
+    title: "Offer Compare",
+    summary: {
+      lead: "Three messy venue offers in, one comparison a planner can trust out.",
+      rest: "The AI reads the documents, plain rules check every value.",
+    },
+    tags: ["AI document extraction", "Process automation", "Event operations", "German and English documents"],
+    videoName: "Offer Compare walkthrough",
   },
   problem: {
     railLabel: "01_PROBLEM",
     h2: "The problem",
-    body: "A planner asks three venues for offers for one event. One sends a German hotel PDF, one a vague English email, one a price table in two languages. To compare them, someone retypes every price, works out VAT, reads every cancellation clause and hopes nothing was missed.",
-  },
-  does: {
-    railLabel: "02_WHAT_IT_DOES",
-    h2: "What it does",
-    steps: [
-      "Reads all three offers, whatever the format or language.",
-      "Returns every value together with the exact words it came from.",
-      "Plain code checks each value against those words and marks it: confirmed, check, missing or conflict.",
-      "Plain code does every calculation: VAT (only the rates the offer states), a comparable total for the brief, cancellation costs and decision deadlines.",
-      "The planner sees summary cards and one comparison table. Clicking any value shows its source. They can accept or correct values, and every decision is logged.",
-      "Follow-up emails are drafted in each venue's language. A person sends them.",
+    paragraphs: [
+      "When a company plans an offsite, venues send offers in every format. One sends a formal German PDF. One sends a friendly email. One sends a price table in two languages.",
+      "Each one counts money differently. Some prices are net, some are gross. Some offers hide the cancellation terms in tiny footer text. Some promise terms “in the attachment” and the attachment never comes.",
+      "A planner has to read every offer, copy the numbers into a sheet, work out the VAT, check the room sizes, and write back to ask what is missing. It is slow work, and one wrong number can cost real money.",
     ],
-    legendLabel: "Value status",
-    legend: [
-      { label: "confirmed", tone: "blue" },
-      { label: "check", tone: "orange" },
-      { label: "missing", tone: "muted" },
-      { label: "conflict", tone: "pink" },
-    ] as { label: string; tone: Accent | "muted" }[],
   },
-  trust: {
-    title: "Why you can trust it",
-    text: "The AI only reads. Code does the maths. Nothing is marked as trusted unless it matches the exact words in the offer.",
+  input: {
+    railLabel: "02_INPUT",
+    h2: "What goes in",
+    intro: "Three sample offers for the same event: 40 people, 2 days, 1 night, mid-March.",
+    columns: ["Offer", "Format", "What makes it hard"],
+    rows: [
+      [
+        "Lake hotel",
+        "Formal German PDF",
+        "Net prices plus two VAT rates, staged cancellation fees, breakout rooms not confirmed",
+      ],
+      [
+        "Berlin loft",
+        "Informal English email",
+        "No hotel rooms, AV “on request”, minimum spend, cancellation terms “attached” but missing",
+      ],
+      [
+        "Country estate",
+        "Price table, German and English",
+        "Net and gross mixed in one table, one line with no basis at all, a total that doesn't add up, main room too small, terms in tiny footer text",
+      ],
+    ],
+    imageAlt:
+      "The three sample offers side by side: a formal German hotel PDF, an informal English email and a mixed-language price table, each marked as fictional sample data.",
+  },
+  automation: {
+    railLabel: "03_AUTOMATION",
+    h2: "What is automated, and what stays human",
+    columns: ["Step", "Before", "With Offer Compare"],
+    rows: [
+      {
+        step: "Read each offer and pull out the facts",
+        before: "Planner reads and copies by hand",
+        kind: "auto",
+        lead: "Automated.",
+        rest: "The AI reads the document and returns 25 fields, each with the exact sentence it came from",
+      },
+      {
+        step: "Check every number against the document",
+        before: "Planner re-reads, or trusts their copy",
+        kind: "auto",
+        lead: "Automated.",
+        rest: "Code checks that each quote is really in the document and that the number is in the quote",
+      },
+      {
+        step: "Work out net, gross and VAT",
+        before: "Planner calculates by hand",
+        kind: "auto",
+        lead: "Automated.",
+        rest: "Code uses only the VAT rates the offer states. If the offer doesn't say, it is flagged, never guessed",
+      },
+      {
+        step: "Compare the offers for this event",
+        before: "Planner builds a spreadsheet",
+        kind: "auto",
+        lead: "Automated.",
+        rest: "One total per venue for 40 people, 2 days, 1 night, with every assumption listed",
+      },
+      {
+        step: "Spot problems: wrong totals, rooms too small, missing terms",
+        before: "Easy to miss",
+        kind: "auto",
+        lead: "Automated.",
+        rest: "Flagged in red or amber on the screen",
+      },
+      {
+        step: "Write to the venue with open questions",
+        before: "Planner writes each email",
+        kind: "draft",
+        lead: "Drafted automatically,",
+        rest: "in the language of the offer",
+      },
+      {
+        step: "Decide, correct, and send",
+        before: "Planner",
+        kind: "human",
+        lead: "Stays human.",
+        rest: "The planner accepts or corrects values (every change is logged) and sends the email themselves",
+      },
+    ] as { step: string; before: string; kind: "auto" | "draft" | "human"; lead: string; rest: string }[],
+  },
+  how: {
+    railLabel: "04_HOW_IT_WORKS",
+    h2: "How it works",
+    steps: [
+      {
+        title: "Read.",
+        text: "The AI reads each document and returns every field with an exact quote from the text. Missing is a valid answer, so it doesn't guess.",
+      },
+      {
+        title: "Check.",
+        text: "Plain code checks every value: the quote must be in the document, the number must be in the quote, dates must be real dates, the total must match its line items.",
+      },
+      {
+        title: "Compare.",
+        text: "Code works out a gross total for this event per venue. If something is missing, the total says “incomplete” and names what is missing, instead of quietly leaving it out.",
+      },
+      {
+        title: "Show.",
+        text: "One screen with a status for every value: confirmed (green), check (amber), missing (grey), conflict with the brief (red). Click any value to see the sentence it came from.",
+      },
+      {
+        title: "Follow up.",
+        text: "For each venue, the open questions become a polite draft email in German or English. A person edits and sends it.",
+      },
+    ],
+    screenshotAlt:
+      "Comparison table of three venue offers. Each value has a coloured status dot. An open popover shows the source sentence for “35 seats” and a red conflict: the brief needs 40 seats.",
+    closeupAlt:
+      "Close-up of the open popover for “35 seats”: the source sentence from the offer, a green check that the quote was found in the document, and a red conflict because the brief needs 40 seats.",
+    openFull: "Open the full screenshot ↗",
+  },
+  caught: {
+    railLabel: "05_CAUGHT",
+    h2: "What it caught in the sample offers",
+    items: [
+      { where: "Country estate:", text: "the stated total is 480 EUR more than the sum of its own line items.", tone: "orange" },
+      { where: "Country estate:", text: "the main room seats 35, but the event needs 40.", tone: "pink" },
+      {
+        where: "Country estate:",
+        text: "the AV price doesn't say if it is net or gross, so it is kept out of the total and the venue is asked.",
+        tone: "orange",
+      },
+      { where: "Country estate:", text: "the offer expires in 2 days, shown in red as the decision deadline.", tone: "pink" },
+      { where: "Berlin loft:", text: "no cancellation terms. The cost of cancelling shows as “unknown, ask supplier”.", tone: "orange" },
+      { where: "Berlin loft:", text: "no hotel rooms. The total is marked incomplete and says a separate hotel is needed.", tone: "orange" },
+      { where: "Lake hotel:", text: "breakout rooms are not confirmed, so the draft email asks for them.", tone: "orange" },
+    ] as { where: string; text: string; tone: Accent }[],
   },
   tested: {
-    railLabel: "03_TESTED",
+    railLabel: "06_TESTED",
     h2: "Tested, not promised",
-    stats: [
-      { value: "75 of 75", text: "values correct against hand-checked answers" },
-      { value: "0", text: "wrong values marked as trusted" },
-      { value: "86", text: "realistic errors planted on purpose, none got through as trusted" },
-      { value: "About $0.12", text: "per comparison" },
+    intro: "I checked the system against correct values I wrote by hand for all three offers.",
+    columns: ["What was measured", "Result"],
+    rows: [
+      ["Fields read correctly", "75 of 75"],
+      ["Wrong values marked as confirmed", "0"],
+      ["Truly missing fields returned as missing (not guessed)", "15 of 15"],
+      ["Planted errors that still looked confirmed", "0 of 86"],
+      ["Time to read all three offers", "about 1 minute"],
+      ["Model cost for all three offers", "about 0.12 USD"],
     ],
-    visualName: "Offer Compare walkthrough",
+    plantedLabel: "Planted errors:",
+    planted:
+      "a clean result doesn't prove the checks work. So I took the real results and planted 86 typical mistakes, one at a time: a price 10% off, net and gross swapped, a wrong VAT rate, a date one day off, a wrong room count, text from another offer. None of them was marked as confirmed.",
+    limitsLabel: "Honest limits:",
+    limits:
+      "these are three sample offers I designed, not real supplier mail. During testing the AI once left out one line of a price table. The check that every printed line is covered caught it, and I made that check permanent. The real test is a few hundred real offers.",
+    shortLabel: "Short version:",
+    short: "The AI reads, the rules decide.",
   },
-  applies: {
-    railLabel: "04_FOR_YOU",
-    h2: "Where this applies to you",
-    body: "Any time your team compares offers, quotes or contracts from different senders: suppliers, venues, contractors, insurers.",
-    smallPrint:
-      "For technical readers: Python, pydantic, pdfplumber, Streamlit, pytest, rapidfuzz; a Claude model behind a small wrapper that can switch to OpenAI.",
-    closing: "Comparing offers by hand?",
+  time: {
+    railLabel: "07_TIME_SAVED",
+    h2: "Time saved",
+    measuredLabel: "What is measured:",
+    measured: "the system reads and checks three offers in about one minute, for about 0.12 USD.",
+    notMeasuredLabel: "What is not measured yet:",
+    notMeasured:
+      "how long a planner spends on the same offers by hand. That depends on the team and the offers, so I don't put a number on it.",
+    noLongerLabel: "What a planner no longer does by hand:",
+    noLonger:
+      "copy prices from PDFs and emails into a sheet, work out VAT and gross totals, check room sizes and dates against the brief, find missing terms, and write the first draft of every follow-up email. The planner still reviews, decides and sends.",
+    // Do not turn this into an hours-saved claim. If Ariba provides measured
+    // numbers later, add them as "Measured on N real offers".
+    howLabel: "How I would measure it with real offers:",
+    how: [
+      "Time the manual process on 20 to 30 real offers: reading, copying, calculating, writing back.",
+      "Run the same offers through the system and time the planner's review.",
+      "Report minutes per offer before and after, plus how many values the planner had to correct.",
+    ],
+  },
+  data: {
+    railLabel: "08_DATA",
+    h2: "Data handling",
+    items: [
+      "Only the document text goes to the AI model. Email addresses and phone numbers are masked before it is sent.",
+      "No raw AI responses are stored. Contact people are kept as name and role only.",
+      "Every reviewer change is logged with time, field, old value and new value.",
+      "Nothing is sent to a venue automatically.",
+      "For production, I would use an EU-hosted model.",
+    ],
+  },
+  built: {
+    railLabel: "09_BUILT_WITH",
+    h2: "Built with",
+    text: "Python, a large language model for reading (switchable between providers), plain rule checks in code, an automated test suite and evaluation script, and a simple web interface for planners.",
+    tools: ["Python", "Claude API", "pydantic", "pdfplumber", "Streamlit", "pytest"],
+  },
+  next: {
+    railLabel: "10_NEXT",
+    h2: "What's next",
+    items: [
+      "Read scanned offers (OCR).",
+      "More formats, such as Excel quotes and emails with several attachments.",
+      "Learn from planner corrections: every correction becomes a new test case.",
+      "Measure planner time saved on real offers.",
+    ],
+  },
+  cta: {
+    h2: "Have offers like these piling up?",
+    text: "I'd like to test this on real ones. 15 minutes is enough to see if it fits.",
   },
 };
 
