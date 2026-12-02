@@ -20,7 +20,10 @@ export default function LiveHero({
   right,
   backdrop,
   nebula = "purple",
+  terminalLast = false,
 }: {
+  /** Put the terminal after the H1 and below-H1 content instead of before. */
+  terminalLast?: boolean;
   rail: string;
   boot: string;
   tagline: string;
@@ -57,11 +60,16 @@ export default function LiveHero({
             <span className="font-bold text-[var(--blue-text)]">{boot}</span>
             <span className="text-muted">{tagline}</span>
           </p>
-          <Terminal label={terminal.label} lines={terminal.lines} done={terminal.done} />
-          <h1 id="hero-h1" className="h1 mt-10">
+          {terminalLast ? null : <Terminal label={terminal.label} lines={terminal.lines} done={terminal.done} />}
+          <h1 id="hero-h1" className={`h1 ${terminalLast ? "" : "mt-10"}`}>
             {h1.lead} <span className="text-gradient">{h1.accent}</span>
           </h1>
           {belowH1}
+          {terminalLast ? (
+            <div className="mt-10">
+              <Terminal label={terminal.label} lines={terminal.lines} done={terminal.done} />
+            </div>
+          ) : null}
         </div>
         <div className="flex min-w-0 flex-col gap-3 lg:pt-2">{right}</div>
       </div>

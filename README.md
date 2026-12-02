@@ -17,7 +17,7 @@ npm run typecheck
 | Every link and asset Ariba fills in later | `src/site.config.ts` |
 | All visible copy (one file, ready for a German version) | `src/content/site.ts` |
 | Design tokens, glass, gradient stroke | `src/app/globals.css` |
-| Pages | `src/app/` (`/`, `/work/vountain`, `/work/offer-compare`, `/demo/briefpilot`, `/about`, `/impressum`, `/datenschutz`) |
+| Pages | `src/app/` (`/`, `/work/vountain`, `/work/offer-compare`, `/work/briefpilot`, `/about`, `/impressum`, `/datenschutz`) |
 
 Empty values in `site.config.ts` render finished-looking placeholders: disabled "Coming soon" buttons and starfield asset frames. Until `bookingUrl` is set, the main call-to-action opens an email with the subject "Process call".
 

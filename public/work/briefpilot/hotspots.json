@@ -1,0 +1,12 @@
+[
+  { "id": 1, "x": 44, "y": 1.7, "label": "Letter type", "text": "The system names one of 8 letter types and shows how sure it is." },
+  { "id": 2, "x": 91, "y": 6.6, "label": "Key values", "text": "Sender, letter date, deadline, amount, legal references and required actions." },
+  { "id": 3, "x": 95, "y": 11.1, "label": "No legal advice", "text": "A notice on every result says it gives no legal advice." },
+  { "id": 4, "x": 20, "y": 13.9, "label": "Plain English", "text": "A short plain English summary, checked for advice, plus a task list sorted by deadline." },
+  { "id": 5, "x": 35, "y": 29.9, "label": "Task", "text": "Confirm the task. It already has the deadline and is marked urgent if it is close." },
+  { "id": 6, "x": 98.6, "y": 34.3, "label": "Confidence per value", "text": "A score for each value, shown as high, medium or low." },
+  { "id": 7, "x": 98.6, "y": 44.0, "label": "Unverified value", "text": "Keep it, cap its score at 40% and label it “unverified”. Missing values stay empty and are never guessed." },
+  { "id": 8, "x": 8, "y": 71.2, "label": "Traced to the scan", "text": "Every value is linked to the exact words on the original scan. Click a field and they light up." },
+  { "id": 9, "x": 94, "y": 82.4, "label": "Every word read", "text": "Every word is read with its position on the page." },
+  { "id": 10, "x": 62, "y": 94.7, "label": "Delete", "text": "One click deletes the document, and the app checks it is really gone." }
+]

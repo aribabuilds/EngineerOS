@@ -23,9 +23,9 @@ export const meta = {
   offerCompareTitle: "Offer Compare · Ariba Anjum",
   offerCompareDescription:
     "Three messy venue offers in, one comparison a planner can trust out. The AI reads the documents, plain rules check every value.",
-  demoTitle: "BriefPilot demo · Ariba Anjum",
-  demoDescription:
-    "Understand any official German letter in about 30 seconds. Take a photo, get what it says, what to pay or do, and the deadline.",
+  briefpilotTitle: "BriefPilot · Ariba Anjum",
+  briefpilotDescription:
+    "Take a photo of an official German letter. The system reads it, pulls out sender, deadline and amount, and makes it a task. Every value links to the exact words it came from.",
   aboutTitle: "About · Ariba Anjum",
   aboutDescription: "Why one person can do all three: find the manual work, build the fix, and roll it out.",
   impressumTitle: "Impressum · Ariba Anjum",
@@ -90,7 +90,7 @@ export const home = {
     changelogNote: "proof, newest first",
     changelog: [
       "offer-compare · 75 of 75 values correct",
-      "briefpilot · any German letter in ~30 s",
+      "briefpilot · a German letter in ~15 s",
       "vountain · approved by the co-founders",
       "grayhat · ~5 h/week reporting automated",
       "webmedia · 15+ projects delivered",
@@ -173,9 +173,11 @@ export const home = {
       {
         title: "BriefPilot · Demo",
         accent: "purple",
-        body: "Photograph any official German letter. Get what it says, what to pay and the deadline in plain English, in about 30 seconds.",
+        body: "Photograph an official German letter. Get what it says, what to pay and the deadline in plain English, in about 15 seconds.",
         chips: [],
-        link: { label: "see_the_result →", href: "/demo/briefpilot" },
+        link: { label: "read_case →", href: "/work/briefpilot" },
+        // Smaller second link to the live app; disabled ("Coming soon") while the URL is empty.
+        tryLink: { label: "try_demo →", config: "liveUrl" },
       },
     ] as {
       title: string;
@@ -185,6 +187,7 @@ export const home = {
       roleLabel?: string;
       role?: string;
       link: { label: string; href: string };
+      tryLink?: { label: string; config: "liveUrl" };
     }[],
     more: [
       { name: "Grayhat:", text: "about 5 hours a week of project reporting automated, and used by the team." },
@@ -770,63 +773,285 @@ export const offerCompare = {
   },
 };
 
-export const demo = {
+export const briefpilot = {
   hero: {
-    railLabel: "00_DEMO",
-    bootCommand: "> DEMO.LAUNCH()",
-    bootTagline: "---- briefpilot / official German letters",
-    h1: "Understand any official German letter in about 30 seconds.",
-    sub: "Take a photo. Get what it says, what you need to pay or do, and the deadline, in plain English.",
-    video: "Watch the demo video",
-    videoClose: "Close video",
-    proofLink: "See the result on a test letter ↓",
+    railLabel: "00_MISSION_LOG",
+    bootCommand: "> MISSION_LOG.OPEN()",
+    bootTagline: "---- case 03 / BriefPilot, document understanding",
+    h1: { lead: "A German letter in. What it says,", accent: "what to pay, by when." } as SplitHeading,
+    sub: "Take a photo of an official German letter. The system reads it, pulls out sender, deadline and amount, and makes it a task. Every value links to the exact words it came from.",
+    terminalLabel: "~/briefpilot · bash",
+    terminal: [
+      { text: "$ read --document=letter.png", kind: "cmd" },
+      { text: "  [✓] photo quality checked ....... ok", kind: "ok" },
+      { text: "  [✓] document type ............... tax office 99%", kind: "ok" },
+      { text: "  [✓] key values found ............ 6 fields", kind: "ok" },
+      { text: "  [✓] values traced to the scan ... 5 of 6, 1 unverified", kind: "ok" },
+      { text: "  [✓] plain English summary ....... no advice found", kind: "ok" },
+      { text: "  [✓] task created ................ due 2026-12-10, urgent", kind: "ok" },
+    ] as TerminalLine[],
+    terminalDone: "$ ready.",
+    // Shown while siteConfig.briefpilot.evalResult is empty.
+    metrics: [
+      { label: "TIME_PER_LETTER", value: "~15", unit: "SECONDS", dot: "blue" },
+      { label: "VALUES_TRACED", value: "5 of 6", unit: "SAMPLE LETTER", dot: "purple" },
+      { label: "LETTER_TYPES", value: "8", unit: "RECOGNISED", dot: "pink" },
+      { label: "AUTO_DELETE", value: "24", unit: "HOURS", dot: "orange" },
+    ] as Metric[],
+    // Replace the middle two once evaluation numbers are in the config.
+    evalLabels: { correct: "EVAL_CORRECT", madeUp: "MADE_UP_VALUES" },
+    sample: "Try it with a sample letter",
+    upload: "Upload your own",
   },
-  videoName: "BriefPilot reading a German letter",
-  proof: {
-    railLabel: "01_PROOF",
-    h2: "Result on a test letter",
-    intro: "A real reminder letter from a German tax office, run through BriefPilot.",
-    items: [
-      { label: "Letter type:", text: "finanzamt, 99% confidence." },
-      {
-        label: "Extracted fields:",
-        text: "sender, letter date, deadline (2026-12-10), amount (250.00) and § 152 AO are all correct, each linked back to the words in the scan. No field was flagged.",
-      },
-      {
-        label: "Explanation:",
-        text: "plain English, below the word limit, and the advice checker found no advice phrases.",
-      },
-      { label: "Checklist:", text: "\u201Csubmit the return\u201D is flagged urgent." },
-      { label: "Source highlight:", text: "clicking a field puts a box around it on the original scan." },
-      {
-        label: "One weaker field:",
-        text: "\u201Crequired actions\u201D shows as unverified (40%). It's a paraphrase, so it can't be matched to exact words in the letter. That's the app working as designed, not a fault.",
-        weak: true,
-      },
-    ] as { label: string; text: string; weak?: boolean }[],
-    resultCaption: "The result screen",
-    scanCaption: "The original scan, with each extracted value boxed",
-    openFull: "Open the full screenshot ↗",
-  },
-  trust: {
-    railLabel: "02_TRUST",
-    title: "Why you can trust the answer",
-    items: [
-      "Every value is traced to the exact words on the page. Anything it cannot trace is marked unverified.",
-      "Each field shows how confident the system is.",
-      "Blurry photo? It asks for a retake instead of guessing.",
-      "It explains the letter. It does not give legal advice.",
-      "Your letter is deleted after 24 hours.",
-      "Built-in protection against hidden instructions inside documents.",
+  stages: [
+    { id: "discover", label: "01 Discover" },
+    { id: "analyse", label: "02 Analyse" },
+    { id: "specify", label: "03 Specify" },
+    { id: "deliver", label: "04 Deliver" },
+    { id: "outcome", label: "05 Outcome" },
+    { id: "your-version", label: "06 Your version" },
+  ],
+  stagesLabel: "Case stages",
+  discover: {
+    eyebrow: "// 01_DISCOVER",
+    railLabel: "01_DISCOVER",
+    h2: "The problem",
+    lead: "Official letters hide the important parts.",
+    paragraphs: [
+      "German official letters are written in formal, legal language. The deadline sits in the middle of a paragraph. The amount is often something that “may” be charged, not something that will be.",
+      "Miss one of these details and there are real consequences. A late fee, a lost appeal, a cancelled permit. So people read slowly, translate, read again, and still are not sure.",
     ],
+    recognise:
+      "Your team has the same problem with different paper. Invoices, offers, contracts and forms arrive every day. Someone reads each one, finds the few numbers that matter, and types them into another system by hand.",
   },
-  built: "Built from scratch, alone, in four sprints.",
-  business: {
-    railLabel: "03_FOR_YOU",
-    h2: "What this means for your business",
-    body: "The same approach works for any document your team reads and retypes: invoices, applications, contracts, delivery notes. Read it, show where every value came from, send anything unsure to a person.",
+  analyse: {
+    eyebrow: "// 02_ANALYSE",
+    railLabel: "02_ANALYSE",
+    h2: "Before and after",
+    toggleLabel: "Show process",
+    beforeLabel: "Before",
+    afterLabel: "After",
+    before: {
+      heading: "Before: one person, one letter, many steps",
+      steps: [
+        { title: "Read the letter slowly, line by line.", note: "", kind: "plain" },
+        { title: "Translate the formal German, word by word.", note: "", kind: "bottleneck" },
+        { title: "Search the paragraphs for the deadline.", note: "", kind: "bottleneck" },
+        { title: "Find the amount and work out if it is certain.", note: "", kind: "bottleneck" },
+        { title: "Guess what you are actually asked to do.", note: "", kind: "bottleneck" },
+        { title: "Type the date and task into a calendar or tool.", note: "", kind: "plain" },
+      ],
+      summary: "",
+    },
+    after: {
+      heading: "After: three steps, and the person stays in charge",
+      steps: [
+        { title: "Take a photo or upload a PDF. If it is too blurry, the app asks for a retake.", note: "", kind: "auto" },
+        {
+          title: "Check only the values marked as unsure. One click shows their exact words on the scan.",
+          note: "",
+          kind: "auto",
+        },
+        {
+          title: "Confirm the task. It already has the deadline and is marked urgent if it is close.",
+          note: "",
+          kind: "auto",
+        },
+      ],
+      summary: "",
+    },
+  },
+  specify: {
+    eyebrow: "// 03_SPECIFY",
+    railLabel: "03_SPECIFY",
+    h2: "The decisions that make it trustworthy",
+    decisions: [
+      {
+        title: "Decision 1: How sure is the system, and about what?",
+        rows: [
+          { label: "Options considered", value: "one confidence score for the whole document, or one score for each value." },
+          { label: "Chosen", value: "a score for each value, shown as high, medium or low.", strong: true },
+          { label: "Why", value: "a document can be mostly right with one wrong number. A single score hides exactly that number." },
+          { label: "Trade-off", value: "more information on screen. So the scores are colour coded and read in one glance." },
+        ],
+      },
+      {
+        title: "Decision 2: Can you see where each value came from?",
+        rows: [
+          { label: "Options considered", value: "trust the reading, show the raw text only, or link each value to its words." },
+          {
+            label: "Chosen",
+            value: "every value is linked to the exact words on the original scan. Click a field and they light up.",
+            strong: true,
+          },
+          { label: "Why", value: "you should not have to trust the machine. You should be able to check it in one glance." },
+          {
+            label: "Trade-off",
+            value:
+              "matching takes extra work. German writes “250,00” where the system stores “250.00”, so dates and amounts need careful matching.",
+          },
+        ],
+      },
+      {
+        title: "Decision 3: What happens when a value cannot be traced?",
+        featured: true,
+        rows: [
+          { label: "Options considered", value: "drop it, show it as certain, or keep it and lower its score." },
+          {
+            label: "Chosen",
+            value: "keep it, cap its score at 40% and label it “unverified”. Missing values stay empty and are never guessed.",
+            strong: true,
+          },
+          {
+            label: "Why",
+            value:
+              "a value that cannot be traced may still be right. Hiding it loses information, but showing it as certain is dishonest.",
+          },
+          { label: "Trade-off", value: "a person sometimes checks a value by hand. That is the point: the system tells you which one." },
+        ],
+        note: "The same rule covers impossible values. A deadline before the letter date is flagged and scored even lower, at 20%. The system never quietly corrects it.",
+      },
+      {
+        title: "Decision 4: Where does the tool stop?",
+        rows: [
+          { label: "Options considered", value: "answer “what should I do?” freely, or explain only what the letter says." },
+          {
+            label: "Chosen",
+            value: "explain only, using nothing but the letter's own text. A notice on every result says it gives no legal advice.",
+            strong: true,
+          },
+          {
+            label: "Why",
+            value: "German law limits who may give legal advice. A tool that oversteps misleads people when it matters most.",
+          },
+          { label: "Trade-off", value: "some people want advice. The tool points them to the sender or a qualified advisor instead." },
+        ],
+        note: "Two checks enforce this limit. The system is told not to advise, and then its actual text is checked for advice phrases. If one slips through, a warning is shown. Nothing is hidden or rewritten.",
+      },
+    ] as {
+      title: string;
+      featured?: boolean;
+      rows: { label: string; value: string; strong?: boolean }[];
+      note?: string;
+    }[],
+  },
+  deliver: {
+    eyebrow: "// 04_DELIVER",
+    railLabel: "04_DELIVER",
+    h2: "How it works",
+    resultTitle: "The result screen, explained",
+    hotspotHint: "Select a numbered dot, or read the list.",
+    hotspotsLabel: "Parts of the result screen",
+    openFull: "Open the full screenshot ↗",
+    stepsTitle: "What happens after you upload",
+    steps: [
+      { lead: "Check the photo.", text: "Too few words, or words too unclear? You get a retake request with photo tips." },
+      {
+        lead: "Read every word.",
+        text: "The image is straightened and sharpened. Then every word is read with its position on the page.",
+      },
+      { lead: "Sort the document.", text: "The system names one of 8 letter types and shows how sure it is." },
+      {
+        lead: "Pull out what matters.",
+        text: "Sender, letter date, deadline, amount, legal references and required actions.",
+      },
+      {
+        lead: "Check each value.",
+        text: "Each one is traced to its words. Simple rules catch impossible dates and negative amounts.",
+      },
+      {
+        lead: "Explain and plan.",
+        text: "A short plain English summary, checked for advice, plus a task list sorted by deadline.",
+      },
+    ],
+    videoTitle: "Watch it read a sample tax office letter",
+    videoName: "BriefPilot reading a sample tax office letter",
+  },
+  outcome: {
+    eyebrow: "// 05_OUTCOME",
+    railLabel: "05_OUTCOME",
+    h2: "What was proven",
+    // Accuracy is built from siteConfig.briefpilot.evalResult and only shown once it is filled in.
+    accuracy: {
+      label: "Accuracy",
+      text: "The test set scores every field in five ways: correct, correctly empty, missed, wrong, or made up.",
+    },
+    stats: [
+      { label: "Speed", text: "about 15 seconds from upload to result for a one-page sample letter." },
+      {
+        label: "Traceability",
+        text: "on the sample tax office letter, 5 of 6 values were traced to their exact words. The sixth was clearly marked unverified.",
+      },
+      {
+        label: "Deletion",
+        text: "one click deletes the document, and the app checks it is really gone. Everything else is removed within 24 hours. No account is needed.",
+      },
+      { label: "Bad photos", text: "an unreadable photo gets a retake request, not a page of wrong text." },
+      {
+        label: "Manipulation",
+        text: "text inside a document is treated as content, never as instructions. The output is checked again before you see it.",
+      },
+    ],
+    built: "Built from scratch, alone, in four sprints.",
+  },
+  yourVersion: {
+    eyebrow: "// 06_YOUR_VERSION",
+    railLabel: "06_YOUR_VERSION",
+    h2: "Swap the letter for your documents.",
+    line: "The screen stays the same. Only the document changes.",
+    rowLabels: { pulled: "Pulled out", flagged: "Flagged for a person", task: "Becomes a task", saved: "Time saved" },
+    worlds: [
+      {
+        title: "Supplier invoices",
+        accent: "blue",
+        pulled: "sender, amount, due date, VAT.",
+        flagged: "totals that do not add up, or values the system cannot trace.",
+        task: "a payment task with the due date.",
+        saved: "nobody retypes invoice details, and only unclear totals need a second look.",
+      },
+      {
+        title: "Offers and quotes",
+        accent: "pink",
+        pulled: "price, validity date, conditions.",
+        flagged: "terms that conflict or cannot be traced.",
+        task: "a comparison, ready before the offer expires.",
+        saved: "no more reading every offer side by side to find the numbers.",
+      },
+      {
+        title: "Contracts and renewals",
+        accent: "purple",
+        pulled: "notice period, renewal date, cancellation terms.",
+        flagged: "clauses that are ambiguous.",
+        task: "a reminder well before the notice deadline.",
+        saved: "no missed renewals, and no rereading whole contracts to find one date.",
+      },
+      {
+        title: "Applications and onboarding forms",
+        accent: "orange",
+        pulled: "names, dates, ID numbers.",
+        flagged: "fields that are missing or unclear.",
+        task: "a new record created in your system.",
+        saved: "no copying from forms into your tools, field by field.",
+      },
+    ] as { title: string; accent: Accent; pulled: string; flagged: string; task: string; saved: string }[],
+    example: {
+      label: "Example",
+      title: "What manual reading costs",
+      paragraphs: [
+        "This is an example to apply to your own team, not a client figure.",
+        "Two people each spend 5 hours a week reading and retyping documents. At €40 an hour, that is €18,400 a year.",
+        "That is 2 people × 5 hours × €40 × 46 working weeks.",
+        "Want your own number? Try the cost calculator on the home page.",
+      ],
+      link: { label: "try_the_calculator →", href: "/#cost" },
+    },
+    rulesTitle: "How I build every automation",
+    rules:
+      "Every automation I build uses the same three rules: show where each value came from, flag what is unsure, and let a person confirm.",
     closing: "Want this for your documents?",
   },
+  smallPrint:
+    "For technical readers: Next.js and TypeScript front end. Python, FastAPI and Pydantic back end. Tesseract OCR with word positions, OpenCV image cleanup and pypdfium2 for PDFs. Google Gemini by default, Anthropic Claude Sonnet 5.5 as an option. In-memory storage with a 24-hour purge. pytest, Playwright and GitHub Actions, with 248 automated backend tests.",
 };
 
 export const about = {

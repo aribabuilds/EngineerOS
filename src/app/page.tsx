@@ -35,7 +35,7 @@ export default function HomePage() {
             <p className="mt-6 max-w-[560px] text-[19px] text-sec">{h.sub}</p>
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
               <PrimaryCta />
-              <Link href="/demo/briefpilot" className="mono-link">
+              <Link href="/work/briefpilot" className="mono-link">
                 <span>{h.secondaryCta}</span>
               </Link>
             </div>

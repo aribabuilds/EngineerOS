@@ -7,8 +7,8 @@ const nextConfig = {
     removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error"] } : false,
   },
   async redirects() {
-    // The old BriefPilot write-up now lives at the demo page.
-    return [{ source: "/work/briefpilot", destination: "/demo/briefpilot", permanent: true }];
+    // The short BriefPilot demo page became the full case study.
+    return [{ source: "/demo/briefpilot", destination: "/work/briefpilot", permanent: true }];
   },
 };
 

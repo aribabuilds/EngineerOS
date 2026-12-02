@@ -13,6 +13,7 @@ import StageRail from "@/components/cases/StageRail";
 import ProcessToggle from "@/components/cases/ProcessToggle";
 import ThresholdSlider from "@/components/cases/ThresholdSlider";
 import Walkthrough from "@/components/cases/Walkthrough";
+import DecisionCard from "@/components/cases/DecisionCard";
 import { ClosingCta, SmallPrint, StatCard } from "@/components/cases/CaseBits";
 
 export const metadata: Metadata = {
@@ -95,16 +96,7 @@ export default function VountainPage() {
           <h2 id="specify-h2" className="h2">
             {s.h2}
           </h2>
-          <dl className="glass g-stroke mt-10 divide-y divide-white/[0.08] px-7">
-            {s.decision.map((row) => (
-              <div key={row.label} className="grid gap-2 py-5 md:grid-cols-[200px_1fr] md:gap-8">
-                <dt className="mono pt-1 text-[13px] uppercase tracking-[0.08em] text-muted">{row.label}</dt>
-                <dd className={row.strong ? "font-heading text-[22px] font-bold tracking-[-0.02em] text-ink" : "text-sec"}>
-                  {row.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <DecisionCard rows={s.decision} featured className="mt-10" />
           <div className="mt-5 grid gap-5 lg:grid-cols-2">
             <ThresholdSlider />
             <div className="glass flex flex-col p-7">
