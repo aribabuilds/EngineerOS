@@ -1,17 +1,6 @@
-# Static assets - owner to add
+# Static assets
 
-These files are referenced by the site but are **not** committed yet. Drop them
-here before launch (see build brief §11):
+- `fonts/okine/`: drop the licensed `MADEOkineSans-Bold.woff2` and `MADEOkineSans-Medium.woff2` here.
+- `video/`: compressed BriefPilot demo (`briefpilot-demo.mp4`, `.webm`, poster). Point `assets.briefpilotVideo` in `src/site.config.ts` at it to use it.
 
-| File | Used by | Notes |
-| --- | --- | --- |
-| `ariba-anjum-cv.pdf` | Header "CV ↓", Contact "Download CV" | The CV, served at `/ariba-anjum-cv.pdf`. |
-| `og.png` | OpenGraph / Twitter cards | Exactly **1200 × 630**. Referenced in metadata. |
-
-Optional but recommended:
-
-- `favicon.ico` (or `src/app/icon.png`) - a site icon. Next.js will pick up
-  `src/app/icon.(png|svg)` automatically.
-
-Until `ariba-anjum-cv.pdf` exists, the CV links will 404 - that's expected and
-called out in the top-level README.
+The Open Graph image and tab icon are generated at build time (`src/app/opengraph-image.tsx`, `src/app/icon.tsx`).

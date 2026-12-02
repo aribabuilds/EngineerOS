@@ -1,87 +1,82 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { themeBootScript } from "@/lib/theme";
-import { LocaleProvider } from "@/lib/LocaleContext";
-import { getDictionary } from "@/i18n";
-import {
-  SITE_URL,
-  OG_IMAGE,
-  AUTHOR_NAME,
-  EMAIL,
-  LINKEDIN_URL,
-  GITHUB_URL,
-} from "@/lib/site";
-
-const dict = getDictionary("en");
+import { meta, shell } from "@/content/site";
+import { siteConfig } from "@/site.config";
+import { SITE_URL } from "@/lib/seo";
+import Starfield from "@/components/shell/Starfield";
+import StatusBar from "@/components/shell/StatusBar";
+import TrajectoryRail from "@/components/shell/TrajectoryRail";
+import Footer from "@/components/shell/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: dict.meta.title,
-    template: "%s",
-  },
-  description: dict.meta.description,
-  authors: [{ name: AUTHOR_NAME }],
-  creator: AUTHOR_NAME,
+  title: { default: meta.title, template: "%s" },
+  description: meta.description,
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: AUTHOR_NAME,
-    title: dict.meta.title,
-    description: dict.meta.description,
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: dict.meta.title }],
+    siteName: siteConfig.name,
+    title: meta.title,
+    description: meta.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: dict.meta.title,
-    description: dict.meta.description,
-    images: [OG_IMAGE],
+    title: meta.title,
+    description: meta.description,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#c1bdb5" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0b09" },
-  ],
+  themeColor: "#0a0a0c",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
 
-/** Site-wide Person structured data (build brief §9). */
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: AUTHOR_NAME,
+  name: siteConfig.name,
   jobTitle: "Technical Business Analyst",
-  email: `mailto:${EMAIL}`,
+  description: meta.description,
+  email: `mailto:${siteConfig.email}`,
   url: SITE_URL,
-  worksFor: { "@type": "Organization", name: "vountain" },
+  address: { "@type": "PostalAddress", addressLocality: "Siegen", addressCountry: "DE" },
   knowsLanguage: ["en", "de"],
-  sameAs: [LINKEDIN_URL, GITHUB_URL],
+  sameAs: [siteConfig.linkedin],
 };
+
+// Marks JS as available before paint, so progressive-enhancement pieces
+// (the self-typing terminal) can start hidden without a flash. Without JS
+// everything simply renders in its final state.
+const jsBoot = "document.documentElement.classList.add('js')";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Sets data-theme before paint, preventing a flash of the wrong theme. */}
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: jsBoot }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
       <body>
-        <LocaleProvider>
-          <a href="#main" className="skip-link">
-            {dict.nav.skipToContent}
-          </a>
+        <a href="#main" className="skip-link">
+          {shell.skipToContent}
+        </a>
+        <Starfield />
+        <div className="page">
+          <StatusBar />
+          <TrajectoryRail />
           {children}
-        </LocaleProvider>
+          <Footer />
+        </div>
       </body>
     </html>
   );

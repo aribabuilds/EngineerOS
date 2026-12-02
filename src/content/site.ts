@@ -1,0 +1,606 @@
+/**
+ * All visible copy for the site, in one place (brief §0.4), so a German
+ * version can be added later by mirroring this file. Copy is final: do not
+ * reword. Never use em or en dashes in anything here.
+ */
+
+export type Accent = "pink" | "purple" | "blue" | "orange";
+
+/** A heading split so the last part can render in gradient text. */
+export type SplitHeading = { lead: string; accent: string };
+
+export type Metric = { label: string; value: string; unit: string; dot: Accent };
+
+export type TerminalLine = { text: string; kind: "cmd" | "ok" | "info" };
+
+export const meta = {
+  title: "Ariba Anjum · AI and process automation for SMEs",
+  description:
+    "I turn the manual, document-heavy work in your team into AI automation that people actually use. One person from first call to working system.",
+  vountainTitle: "vountain case study · Ariba Anjum",
+  vountainDescription:
+    "From 15 to 30 minutes of typing to upload and confirm: an AI document workflow for vountain GmbH, from problem to working system.",
+  offerCompareTitle: "Offer Compare case study · Ariba Anjum",
+  offerCompareDescription:
+    "Three messy venue offers. One comparison a planner can trust. 75 of 75 values correct.",
+  demoTitle: "BriefPilot demo · Ariba Anjum",
+  demoDescription:
+    "Understand any official German letter in about 30 seconds. Take a photo, get what it says, what to pay or do, and the deadline.",
+  aboutTitle: "About · Ariba Anjum",
+  aboutDescription: "Why one person can do all three: find the manual work, build the fix, and roll it out.",
+  impressumTitle: "Impressum · Ariba Anjum",
+  datenschutzTitle: "Datenschutz · Ariba Anjum",
+};
+
+export const shell = {
+  statusBar: {
+    home: "ariba://universe",
+    tag: "AUTOMATION",
+    nav: [
+      { label: "/method", href: "/#method" },
+      { label: "/proof", href: "/#proof" },
+      { label: "/packages", href: "/#packages" },
+      { label: "/about", href: "/about" },
+      { label: "/contact", href: "/#contact" },
+    ],
+    city: "Siegen",
+    availability: "open to projects",
+    menu: "Menu",
+  },
+  skipToContent: "Skip to content",
+  primaryCta: "Book a free 20-min process call",
+  comingSoon: "Coming soon",
+  footer: {
+    mottoLead: "Clarity in the dark. Discipline in the work.",
+    mottoAccent: "Delivery in the light.",
+    identity: "Ariba Anjum · Siegen, Germany",
+    links: { impressum: "Impressum", datenschutz: "Datenschutz", linkedin: "LinkedIn", email: "Email" },
+  },
+  notFound: { lead: "Lost in space. Back to", link: "ariba://universe" },
+  comingSoonPage: "Content coming soon.",
+};
+
+export const home = {
+  hero: {
+    railLabel: "00_CORE",
+    bootCommand: "> AUTOMATION.BOOT()",
+    bootTagline: "---- AI and process automation for SMEs",
+    terminalLabel: "~/ariba · bash",
+    terminal: [
+      { text: "$ automation-check --client=you", kind: "cmd" },
+      { text: "  [✓] process mapped ............... day 2", kind: "ok" },
+      { text: "  [✓] manual work costed ........... € / month", kind: "ok" },
+      { text: "  [✓] automations ranked ........... by return", kind: "ok" },
+      { text: "  [✓] written plan, top pick ....... day 5", kind: "ok" },
+    ] as TerminalLine[],
+    terminalDone: "$ ready to build.",
+    h1: {
+      lead: "Your team is still typing data out of documents. I automate it,",
+      accent: "and make sure they use it.",
+    } as SplitHeading,
+    sub: "I find the manual work, write down exactly what to build, build the AI automation and roll it out with your team. One person, from the first call to a system your team actually uses.",
+    secondaryCta: "try_live_demo →",
+    metrics: [
+      { label: "BEFORE", value: "15-30", unit: "MIN / ASSET", dot: "blue" },
+      { label: "FIELDS_RIGHT", value: "90%", unit: "VOUNTAIN", dot: "purple" },
+      { label: "VALUES_CORRECT", value: "75/75", unit: "OFFER COMPARE", dot: "pink" },
+      { label: "TIME_SAVED", value: "~5h", unit: "PER WEEK", dot: "orange" },
+    ] as Metric[],
+    changelogTitle: "CHANGELOG",
+    changelogNote: "proof, newest first",
+    changelog: [
+      "offer-compare · 75 of 75 values correct",
+      "briefpilot · any German letter in ~30 s",
+      "vountain · approved by the co-founders",
+      "grayhat · ~5 h/week reporting automated",
+      "webmedia · 15+ projects delivered",
+      "upwork · Top Rated, 100% job success",
+    ],
+  },
+
+  cost: {
+    eyebrow: "// 01_COST",
+    railLabel: "01_COST",
+    h2: "What is manual work costing you?",
+    inputs: {
+      people: "People doing it",
+      hours: "Hours each per week",
+      rate: "Hourly cost in €",
+    },
+    defaults: { people: 2, hours: 5, rate: 40 },
+    weeks: 46,
+    resultLead: "That is",
+    resultTail: "a year spent copying data by hand. That is the budget an automation competes with.",
+    note: "Based on 46 working weeks a year.",
+  },
+
+  method: {
+    eyebrow: "// 02_METHOD",
+    railLabel: "02_METHOD",
+    h2: "One person, from problem to working system",
+    intro:
+      "Agencies pass your project from a salesperson to an analyst to a developer to a project manager. Something gets lost at every handoff. With me, the person who maps your process also builds the automation and rolls it out.",
+    steps: [
+      {
+        n: "01",
+        title: "Find and specify.",
+        body: "I map how the work flows today, count what it costs, and write a plan everyone signs off before anything is built.",
+        accent: "pink",
+      },
+      {
+        n: "02",
+        title: "Build.",
+        body: "The system reads your documents and fills in the data. Every value shows where it came from. Anything it is unsure about goes to a person.",
+        accent: "purple",
+      },
+      {
+        n: "03",
+        title: "Deliver and adopt.",
+        body: "I roll it out, walk your team through it, send a written update every Friday, and check two weeks later that it is really being used.",
+        accent: "blue",
+      },
+    ] as { n: string; title: string; body: string; accent: Accent }[],
+    loopLabel: "run and improve, then the next process",
+    checkTitle: "Automation you can check",
+    checkItems: [
+      "Every value shows its source.",
+      "Unsure values go to a person, never straight into your system.",
+      "You see test results on your own documents before anything goes live.",
+    ],
+  },
+
+  proof: {
+    eyebrow: "// 03_EXPLORED_WORLDS",
+    railLabel: "03_PROOF",
+    h2: "Built, tested, approved",
+    worlds: [
+      {
+        title: "vountain GmbH · FinTech",
+        accent: "blue",
+        body: "Asset owners typed 15 to 30 minutes of data from official German documents. Now they upload and confirm.",
+        chips: ["~20 fields per document", "90% correct", "3 months, idea to finished"],
+        roleLabel: "My role:",
+        role: "spotted the problem, pitched it to the co-founders, wrote the requirements, built and tested it.",
+        link: { label: "read_case →", href: "/work/vountain" },
+      },
+      {
+        title: "Offer Compare · Event planning",
+        accent: "pink",
+        body: "Three messy venue offers, in German and English, turned into one comparison a planner can trust.",
+        chips: ["75 of 75 values correct", "0 of 86 planted errors got through", "~$0.12 per comparison"],
+        link: { label: "read_case →", href: "/work/offer-compare" },
+      },
+      {
+        title: "BriefPilot · Live demo",
+        accent: "purple",
+        body: "Photograph any official German letter. Get what it says, what to pay and the deadline in plain English, in about 30 seconds.",
+        chips: [],
+        link: { label: "try_it_yourself →", href: "/demo/briefpilot" },
+      },
+    ] as {
+      title: string;
+      accent: Accent;
+      body: string;
+      chips: string[];
+      roleLabel?: string;
+      role?: string;
+      link: { label: string; href: string };
+    }[],
+    more: [
+      { name: "Grayhat:", text: "about 5 hours a week of project reporting automated, and used by the team." },
+      { name: "Webmedia:", text: "15+ client projects delivered with written plans, weekly updates and clean handovers." },
+    ],
+  },
+
+  packages: {
+    eyebrow: "// 04_PACKAGES",
+    railLabel: "04_PACKAGES",
+    h2: "Start small. Scale what works.",
+    items: [
+      {
+        name: "Automation Check",
+        duration: "1 week",
+        price: "€1,200",
+        featured: false,
+        items: [
+          "A map of how the work flows today",
+          "What the manual work costs you per month",
+          "Automations ranked by return",
+          "A written plan for the top pick",
+        ],
+        note: "If I don't find an automation worth more than €1,200 a year to you, you don't pay. The fee is credited to the Pilot if you book within 30 days.",
+      },
+      {
+        name: "Automation Pilot",
+        duration: "4 to 6 weeks",
+        price: "from €5,500",
+        featured: true,
+        items: [
+          "A signed-off plan with clear acceptance criteria",
+          "A working automation, tested on your own documents",
+          "A person checks anything the system is unsure about",
+          "Rollout, team walkthrough and an adoption check after 2 weeks",
+        ],
+      },
+      {
+        name: "Run and Improve",
+        duration: "monthly",
+        price: "from €450 / month",
+        featured: false,
+        items: ["Monitoring and fixes", "A monthly report of time saved", "One improvement every month"],
+      },
+    ] as { name: string; duration: string; price: string; featured: boolean; items: string[]; note?: string }[],
+    forLabel: "For",
+    forText: "teams of 10 to 200 who copy data from documents, emails or forms by hand.",
+    notForLabel: "Not for",
+    notForText: "one-off scripts with no process behind them.",
+  },
+
+  missionControl: {
+    eyebrow: "// 05_MISSION_CONTROL",
+    railLabel: "05_MISSION_CONTROL",
+    h2: "You will never wonder what is happening",
+    items: [
+      "A written proposal within 48 hours of our call",
+      "Fixed scope, fixed price, no surprise invoices",
+      "A written update every Friday: done, next, risks",
+      "A shared board where you can see progress any time",
+      "A handover document, so your team never depends on me",
+    ],
+    line: "This is how I ran 15+ client projects at Webmedia, where written plans and weekly updates replaced endless back-and-forth.",
+  },
+
+  signals: {
+    eyebrow: "// 06_SIGNALS",
+    railLabel: "06_SIGNALS",
+    h2: "What the people I worked with say",
+    quotes: [
+      {
+        quote:
+          "“What stood out most was her ability to take ownership with very little guidance. … Ariba is genuinely dependable. Whatever she committed to arrived on time and at the agreed standard, and nobody ever had to follow up. … I would gladly work with Ariba again and recommend her without reservation.”",
+        name: "Thomas Janeke",
+        role: "Co-Founder and CFO, vountain GmbH",
+        link: "thomas",
+      },
+      {
+        quote:
+          "“[She] immediately took ownership of several projects. … She helped me figure out how to break projects down into better phases and milestones, how to enhance existing documentation, make use of powerful scripts and automations that augmented my workflow. … Grayhat managed to ship a series of projects with her, some of them for Silicon Valley clients who value intense speed and unmatched quality.”",
+        name: "Muhammad Usama Rashid",
+        role: "AI Program Owner, CoPilot Innovations",
+        link: "usama",
+      },
+    ] as { quote: string; name: string; role: string; link: "thomas" | "usama" }[],
+    credentials: [
+      "Google Data Engineering certificate",
+      "Upwork Top Rated, 100% job success",
+      "English (IELTS 7.5) and German",
+    ],
+  },
+
+  questions: {
+    eyebrow: "// 07_QUESTIONS",
+    railLabel: "07_QUESTIONS",
+    h2: "Questions buyers ask",
+    items: [
+      {
+        q: "Is my data safe?",
+        a: "Your documents are processed on EU-hosted services, only the fields we need are kept, and we sign a data processing agreement before I touch any personal data.",
+      },
+      {
+        q: "What if it does not work on our documents?",
+        a: "You see test results on your own documents before anything goes live. The Check comes with a money-back guarantee.",
+      },
+      {
+        q: "Do you work in German?",
+        a: "We talk in English. Your documents can be German, English or mixed; what I build handles both.",
+      },
+      {
+        q: "Will it work with our tools?",
+        a: "I build around the tools you already use. We confirm every connection during the Check.",
+      },
+      {
+        q: "What happens after handover?",
+        a: "You get documentation your team can run with. Run and Improve is optional.",
+      },
+      { q: "Who will I work with?", a: "Only me, from the first call to handover." },
+    ],
+  },
+
+  launch: {
+    eyebrow: "// 08_LAUNCH",
+    railLabel: "08_LAUNCH",
+    h2: "Find out what your manual work is costing you.",
+  },
+};
+
+const thomasCase = {
+  name: "Thomas Janeke",
+  role: "Co-Founder and CFO, vountain GmbH",
+};
+
+export const vountain = {
+  hero: {
+    railLabel: "00_MISSION_LOG",
+    bootCommand: "> MISSION_LOG.OPEN()",
+    bootTagline: "---- case 01 / vountain GmbH, FinTech",
+    terminalLabel: "~/vountain · bash",
+    terminal: [
+      { text: "$ open mission --client=vountain", kind: "cmd" },
+      { text: "  [✓] problem spotted ............. manual entry", kind: "ok" },
+      { text: "  [✓] pitched to co-founders ...... approved", kind: "ok" },
+      { text: "  [✓] requirements written ........ ~20 fields", kind: "ok" },
+      { text: "  [✓] built and tested ............ 90% right", kind: "ok" },
+      { text: "  [i] timeline .................... 3 months", kind: "info" },
+    ] as TerminalLine[],
+    terminalDone: "$ ready.",
+    h1: { lead: "From 15 to 30 minutes of typing to", accent: "upload and confirm." } as SplitHeading,
+    sub: "vountain turns real-world assets like cars, instruments and artwork into digital tokens. Every asset owner had to type details from official German documents by hand. I spotted it, pitched a fix to the co-founder, specified it, built it and tested it.",
+    metrics: [
+      { label: "BEFORE", value: "15-30", unit: "MIN / ASSET", dot: "blue" },
+      { label: "FIELDS", value: "20", unit: "PER DOCUMENT", dot: "purple" },
+      { label: "ACCURACY", value: "90%", unit: "FIELDS RIGHT", dot: "pink" },
+      { label: "TIMELINE", value: "3", unit: "MONTHS IDEA TO FINISHED", dot: "orange" },
+    ] as Metric[],
+    logTitle: "PIPELINE_LOG",
+    logLabel: "simulated feed",
+    log: [
+      "✓ extract · fahrzeugbrief_0412.jpg · 94% → filled in",
+      "→ route · rechnung_0388.jpg · 61% → person",
+      "✓ extract · gutachten_violine_07.jpg · 88% → filled in",
+      "↻ retry · kaufvertrag_0219.jpg · blurry scan",
+      "✓ confirm · asset_0412 · owner confirmed",
+      "✓ extract · zertifikat_kunst_33.jpg · 91% → filled in",
+    ],
+  },
+  stages: [
+    { id: "discover", label: "01 Discover" },
+    { id: "analyse", label: "02 Analyse" },
+    { id: "specify", label: "03 Specify" },
+    { id: "deliver", label: "04 Deliver" },
+    { id: "outcome", label: "05 Outcome" },
+  ],
+  stagesLabel: "Case stages",
+  discover: {
+    eyebrow: "// 01_DISCOVER",
+    railLabel: "01_DISCOVER",
+    h2: "The problem",
+    body: "Every asset owner had to type about 20 fields from official German documents into a form by hand. It took 15 to 30 minutes per asset, typos slipped through, and every new asset meant more manual work.",
+    startedTitle: "How it started:",
+    started:
+      "Nobody asked me to fix this. I noticed it, worked out what it was costing, and pitched a solution to the co-founder. They said yes.",
+    stakeholders: [
+      { who: "Asset owners", what: "no more typing from documents" },
+      { who: "vountain team", what: "cleaner data, faster onboarding" },
+      { who: "Co-founders", what: "more assets, same team" },
+      { who: "Engineering", what: "fits the existing stack, GDPR-safe" },
+    ],
+  },
+  analyse: {
+    eyebrow: "// 02_ANALYSE",
+    railLabel: "02_ANALYSE",
+    h2: "Before and after",
+    toggleLabel: "Show process",
+    asIsLabel: "As-is",
+    toBeLabel: "To-be",
+    bottleneckLabel: "Bottleneck:",
+    asIs: {
+      steps: [
+        { title: "Owner gathers official documents", note: "cars, instruments, artwork", kind: "plain" },
+        { title: "Owner types every field by hand", note: "15 to 30 min per asset", kind: "bottleneck" },
+        { title: "Typos and gaps reach the form", note: "fixed later, by hand", kind: "bottleneck" },
+        { title: "Asset ready to tokenize", note: "slow start for every new asset", kind: "plain" },
+      ],
+      summary: "Every asset meant 15 to 30 minutes of typing from official documents.",
+    },
+    toBe: {
+      steps: [
+        { title: "Owner uploads document photos", note: "no typing", kind: "plain" },
+        { title: "The system reads the fields", note: "about 20 per document", kind: "auto" },
+        { title: "Each field gets a confidence score", note: "", kind: "auto" },
+        { title: "Route by confidence", note: "below 70%: read again or a person; 70%+: filled in", kind: "auto" },
+        { title: "Owner confirms", note: "unsure fields highlighted", kind: "plain" },
+        { title: "Asset ready to tokenize", note: "", kind: "plain" },
+      ],
+      summary: "From 15 to 30 minutes of typing to upload and confirm, with a person still in the loop.",
+    },
+  },
+  specify: {
+    eyebrow: "// 03_SPECIFY",
+    railLabel: "03_SPECIFY",
+    h2: "The key decision",
+    decision: [
+      { label: "Options considered", value: "Fully automatic. A person checks everything. Route by confidence." },
+      { label: "Chosen", value: "Route by confidence, at 70%", strong: true },
+      {
+        label: "Why",
+        value:
+          "Fully automatic was too risky for official documents. Checking everything by hand kept the old problem. Routing lets the system handle clear cases and sends unclear ones to a person.",
+      },
+      {
+        label: "Trade-off accepted",
+        value: "Some fields still need a person. Nothing is final until the owner confirms.",
+      },
+    ] as { label: string; value: string; strong?: boolean }[],
+    threshold: {
+      title: "Try the threshold",
+      text: "Illustrative sample of 20 documents. Move the threshold and see where each one goes.",
+      sliderLabel: "Confidence threshold",
+      min: 40,
+      max: 95,
+      defaultValue: 70,
+      sample: [96, 93, 90, 88, 85, 83, 81, 79, 77, 75, 73, 71, 68, 64, 61, 57, 52, 48, 43, 37],
+      filledLabel: "Filled in, owner confirms:",
+      personLabel: "Read again or a person checks:",
+      insightLow: "Lower threshold: less manual work, but more risk of wrong data getting through.",
+      insightHigh: "Higher threshold: safer, but more documents land back on someone's desk.",
+      insightMid: "Around 70% is where we landed: clear cases flow, unclear ones get a person's eyes.",
+    },
+    story: {
+      title: "User story",
+      text: "“As an asset owner, I want my document fields filled in for me with the unsure ones highlighted, so that I confirm instead of typing everything.”",
+      criteriaTitle: "Acceptance criteria",
+      criteria: [
+        "Given confidence below 70%, the document is read again or the field is flagged for a person.",
+        "Given confidence of 70% or more, the field is filled in.",
+        "Nothing is saved as final until the owner confirms.",
+      ],
+    },
+  },
+  deliver: {
+    eyebrow: "// 04_DELIVER",
+    railLabel: "04_DELIVER",
+    h2: "Built with data protection in mind",
+    chips: ["EU hosting", "no images stored", "only the fields needed are kept"],
+    visualName: "vountain onboarding flow",
+  },
+  outcome: {
+    eyebrow: "// 05_OUTCOME",
+    railLabel: "05_OUTCOME",
+    h2: "The result",
+    stats: [
+      { value: "90%", text: "of fields right" },
+      { value: "15-30 min", text: "of typing became upload and confirm" },
+      { value: "3 months", text: "from idea to finished" },
+    ],
+    line: "The co-founders called it a win for both sides: less work for owners, faster onboarding for vountain.",
+    quote:
+      "“What stood out most was her ability to take ownership with very little guidance. … She delivered it fully documented and ready to integrate.”",
+    quoteBy: thomasCase,
+    smallPrint: "For technical readers: Azure OpenAI with a retrieval step, TypeScript, Docker, Bitbucket CI/CD.",
+    closing: "Does your team retype data from documents?",
+  },
+};
+
+export const offerCompare = {
+  hero: {
+    railLabel: "00_MISSION_LOG",
+    bootCommand: "> MISSION_LOG.OPEN()",
+    bootTagline: "---- case 02 / Offer Compare, event planning",
+    terminalLabel: "~/offer-compare · bash",
+    terminal: [
+      { text: "$ compare --offers=3 --languages=de,en", kind: "cmd" },
+      { text: "  [✓] hotel PDF (German) ......... read", kind: "ok" },
+      { text: "  [✓] email (English) ............ read", kind: "ok" },
+      { text: "  [✓] price table (mixed) ........ read", kind: "ok" },
+      { text: "  [✓] values checked ............. 75/75", kind: "ok" },
+      { text: "  [i] cost per run ............... ~$0.12", kind: "info" },
+    ] as TerminalLine[],
+    terminalDone: "$ ready.",
+    h1: { lead: "Three messy venue offers. One comparison", accent: "a planner can trust." } as SplitHeading,
+    facts: [
+      "For: corporate event planners",
+      "Working demo on realistic sample offers",
+      "Built in one day",
+      "75 of 75 values correct",
+    ],
+    metrics: [
+      { label: "VALUES_CORRECT", value: "75/75", unit: "", dot: "blue" },
+      { label: "WRONG_TRUSTED", value: "0", unit: "", dot: "purple" },
+      { label: "PLANTED_ERRORS", value: "0 of 86", unit: "TRUSTED", dot: "pink" },
+      { label: "COST", value: "~$0.12", unit: "PER RUN", dot: "orange" },
+    ] as Metric[],
+  },
+  problem: {
+    railLabel: "01_PROBLEM",
+    h2: "The problem",
+    body: "A planner asks three venues for offers for one event. One sends a German hotel PDF, one a vague English email, one a price table in two languages. To compare them, someone retypes every price, works out VAT, reads every cancellation clause and hopes nothing was missed.",
+  },
+  does: {
+    railLabel: "02_WHAT_IT_DOES",
+    h2: "What it does",
+    steps: [
+      "Reads all three offers, whatever the format or language.",
+      "Returns every value together with the exact words it came from.",
+      "Plain code checks each value against those words and marks it: confirmed, check, missing or conflict.",
+      "Plain code does every calculation: VAT (only the rates the offer states), a comparable total for the brief, cancellation costs and decision deadlines.",
+      "The planner sees summary cards and one comparison table. Clicking any value shows its source. They can accept or correct values, and every decision is logged.",
+      "Follow-up emails are drafted in each venue's language. A person sends them.",
+    ],
+    legendLabel: "Value status",
+    legend: [
+      { label: "confirmed", tone: "blue" },
+      { label: "check", tone: "orange" },
+      { label: "missing", tone: "muted" },
+      { label: "conflict", tone: "pink" },
+    ] as { label: string; tone: Accent | "muted" }[],
+  },
+  trust: {
+    title: "Why you can trust it",
+    text: "The AI only reads. Code does the maths. Nothing is marked as trusted unless it matches the exact words in the offer.",
+  },
+  tested: {
+    railLabel: "03_TESTED",
+    h2: "Tested, not promised",
+    stats: [
+      { value: "75 of 75", text: "values correct against hand-checked answers" },
+      { value: "0", text: "wrong values marked as trusted" },
+      { value: "86", text: "realistic errors planted on purpose, none got through as trusted" },
+      { value: "About $0.12", text: "per comparison" },
+    ],
+    visualName: "Offer Compare walkthrough",
+  },
+  applies: {
+    railLabel: "04_FOR_YOU",
+    h2: "Where this applies to you",
+    body: "Any time your team compares offers, quotes or contracts from different senders: suppliers, venues, contractors, insurers.",
+    smallPrint:
+      "For technical readers: Python, pydantic, pdfplumber, Streamlit, pytest, rapidfuzz; a Claude model behind a small wrapper that can switch to OpenAI.",
+    closing: "Comparing offers by hand?",
+  },
+};
+
+export const demo = {
+  hero: {
+    railLabel: "00_DEMO",
+    bootCommand: "> DEMO.LAUNCH()",
+    bootTagline: "---- briefpilot / official German letters",
+    h1: "Understand any official German letter in about 30 seconds.",
+    sub: "Take a photo. Get what it says, what you need to pay or do, and the deadline, in plain English.",
+    sample: "Try it with a sample letter",
+    upload: "Upload your own",
+    video: "Watch the 60-second video",
+    videoClose: "Close video",
+  },
+  videoName: "BriefPilot reading a German letter",
+  trust: {
+    railLabel: "01_TRUST",
+    title: "Why you can trust the answer",
+    items: [
+      "Every value is traced to the exact words on the page. Anything it cannot trace is marked unverified.",
+      "Each field shows how confident the system is.",
+      "Blurry photo? It asks for a retake instead of guessing.",
+      "It explains the letter. It does not give legal advice.",
+      "Your letter is deleted after 24 hours.",
+      "Built-in protection against hidden instructions inside documents.",
+    ],
+    testedTitle: "Tested",
+    testedPlaceholder: "Evaluation results coming soon",
+  },
+  built: "Built from scratch, alone, in four sprints.",
+  business: {
+    railLabel: "02_FOR_YOU",
+    h2: "What this means for your business",
+    body: "The same approach works for any document your team reads and retypes: invoices, applications, contracts, delivery notes. Read it, show where every value came from, send anything unsure to a person.",
+    closing: "Want this for your documents?",
+  },
+};
+
+export const about = {
+  eyebrow: "// ORIGIN_STORY",
+  railLabel: "00_ORIGIN",
+  h1: "Why one person can do all three",
+  paragraphs: [
+    "I'm Ariba. I started as a freelance developer, building web and mobile apps for clients in the UK, the Gulf and Pakistan.",
+    "Then I moved to the other side of the table. As a business analyst I wrote the plans, and as a project manager I ran 15+ client projects for clients across the US, UK, Europe, Australia and the Gulf. I learned why projects fail: not because of the code, but because something gets lost between the people who understand the problem and the people who build the fix.",
+    "So I started building the fixes myself. Today I take a process from the first conversation to a working system, without handing it to anyone else.",
+    "I live in Siegen, Germany, and work with teams across Europe.",
+  ],
+  constellation: ["developer", "analyst", "project manager", "builder"],
+  quote:
+    "“[She] genuinely cares for your project, and does her best to figure out the best way to bring value to clients. … Her responsible and structured use of AI is something she taught me a lot of.”",
+  quoteBy: { name: "Muhammad Usama Rashid", role: "AI Program Owner, CoPilot Innovations" },
+  ctaRailLabel: "01_NEXT",
+};
+
+/** Shared visual-placeholder label (brief §8). */
+export const assetSlot = { loading: "// visual loading from orbit" };
