@@ -75,8 +75,8 @@ export const home = {
     ] as TerminalLine[],
     terminalDone: "$ ready to build.",
     h1: {
-      lead: "Your team is still typing data out of documents. I automate it,",
-      accent: "and make sure they use it.",
+      lead: "Tell me how your team works today.",
+      accent: "I'll make the manual part disappear.",
     } as SplitHeading,
     sub: "I find the manual work, write down exactly what to build, build the AI automation and roll it out with your team. One person, from the first call to a system your team actually uses.",
     secondaryCta: "watch_the_demo →",

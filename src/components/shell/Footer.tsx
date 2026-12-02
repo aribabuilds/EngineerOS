@@ -1,4 +1,4 @@
-import Link from "next/link";
+// import Link from "next/link"; // used by the hidden Impressum/Datenschutz links below
 import { shell } from "@/content/site";
 import { siteConfig } from "@/site.config";
 
@@ -13,6 +13,7 @@ export default function Footer() {
         <div className="mono mt-8 flex flex-col gap-4 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <span>{f.identity}</span>
           <ul className="flex flex-wrap items-center gap-x-1 gap-y-1">
+            {/* Hidden for now (Ariba): Impressum, Datenschutz and LinkedIn. Remove the comment to bring them back.
             <li>
               <Link href="/impressum" className="inline-flex min-h-[44px] items-center px-1.5 hover:text-ink">
                 {f.links.impressum}
@@ -36,6 +37,7 @@ export default function Footer() {
               </a>
             </li>
             <li aria-hidden="true">·</li>
+            */}
             <li>
               <a href={`mailto:${siteConfig.email}`} className="inline-flex min-h-[44px] items-center px-1.5 hover:text-ink">
                 {f.links.email}
