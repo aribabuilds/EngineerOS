@@ -1,1455 +1,792 @@
-/* Self-hosted fonts (build brief §0: no Google Fonts hotlinking).
-   Headings: Newsreader (serif, with optical-size + real italic).
-   Body/UI:  Manrope.  Code: Geist Mono. */
-@import "@fontsource-variable/manrope";
-@import "@fontsource-variable/newsreader/opsz.css";
-@import "@fontsource-variable/newsreader/opsz-italic.css";
-@import "@fontsource-variable/geist-mono";
-/* Hero-only faces (round 5). @font-face is global but the family is applied
-   solely inside .hero-forest, so the woff2 files download only when the hero
-   renders and sitewide typography is untouched. */
-@import "@fontsource-variable/fraunces/opsz.css";
-@import "@fontsource-variable/instrument-sans";
+/* Self-hosted fonts (GDPR, brief §0.6): nothing loads from a CDN. */
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "@fontsource/carlito/400.css";
+@import "@fontsource/carlito/400-italic.css";
+@import "@fontsource/carlito/700.css";
+
+/* Headings: MADE Okine Sans once its web licence files are dropped into
+   /public/fonts/okine/. Until then the stack falls back to Space Grotesk. */
+@font-face {
+  font-family: "MADE Okine Sans";
+  src: url("/fonts/okine/MADEOkineSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "MADE Okine Sans";
+  src: url("/fonts/okine/MADEOkineSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ------------------------------------------------------------------ *
- * Design tokens. Light is the default; dark applies via an explicit
- * data-theme="dark" (set by the theme toggle / inline boot script) and,
- * for no-JS visitors, via prefers-color-scheme.
- * All pairs verified for WCAG AA: see README "Contrast".
- * ------------------------------------------------------------------ */
-/* Owner-specified palette: near-black / beige backgrounds, a muted
-   taupe-brown primary accent, and a gold-beige secondary accent (no orange
-   cast). --primary-strong doubles as the text-safe alternative where
-   --primary itself would read too light for body text on the light-mode
-   background; see README "Contrast" for the one flagged shortfall. */
+/* ---------- Design tokens (brief §2) ---------- */
 :root {
-  --bg: #c1bdb5;
-  --surface: #cbc7be;
-  --raised: #cbc7be;
-  --text: #1e1b17;
-  --muted: #524a41;
-  --line: #6b6455;
-  --primary: #6d6057;
-  --primary-strong: #4a4038;
-  --periwinkle: #4e4520;
-  --accent-tint: #d6d0c7;
-  --on-primary: #ffffff;
+  --bg: #0a0a0c;
+  --text: #ffffff;
+  --text-2: #e7e7ea;
+  --text-sec: #c4c4cc;
+  --muted: #a1a1aa;
 
-  --font-display: "Newsreader Variable";
-  --font-body: "Manrope Variable";
-  --font-mono: "Geist Mono Variable";
+  --pink: #ff4fb0;
+  --purple: #a855f7;
+  --purple-text: #c084fc;
+  --blue: #3b6bff;
+  --blue-text: #3b82f6;
+  --orange: #ff8a00;
+  --orange-text: #ffb061;
+  --tick: #93b4ff;
 
-  color-scheme: light;
-}
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-dark: rgba(10, 10, 12, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --hairline: rgba(255, 255, 255, 0.08);
 
-[data-theme="dark"] {
-  --bg: #0c0b09;
-  --surface: #1a1613;
-  --raised: #241f19;
-  --text: #ede7df;
-  --muted: #b4a99b;
-  --line: #2e2822;
-  --primary: #bdab9d;
-  --primary-strong: #cdbfb3;
-  --periwinkle: #c9bc9c;
-  --accent-tint: rgba(189, 171, 157, 0.14);
-  --on-primary: #0c0b09;
+  --gradient-stroke: linear-gradient(110deg, #ff4fb0, #a855f7 35%, #3b6bff 65%, #ff8a00);
+  --gradient-text: linear-gradient(90deg, #3b6bff, #a855f7 50%, #ff4fb0);
+
+  --font-heading: "MADE Okine Sans", "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --font-body: Calibri, Carlito, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  --content: 1120px;
+  --gutter: 20px;
+  --statusbar-h: 48px;
 
   color-scheme: dark;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg: #0c0b09;
-    --surface: #1a1613;
-    --raised: #241f19;
-    --text: #ede7df;
-    --muted: #b4a99b;
-    --line: #2e2822;
-    --primary: #bdab9d;
-    --primary-strong: #cdbfb3;
-    --periwinkle: #c9bc9c;
-    --accent-tint: rgba(189, 171, 157, 0.14);
-    --on-primary: #0c0b09;
-
-    color-scheme: dark;
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
   }
 }
 
-/* Forest palette tokens (round 6): the shared source of truth for the Hero's
-   forest world and any section that continues it (currently: Shipped). The
-   Hero itself still uses the hardcoded hexes below directly and is untouched
-   by this block; these variables exist so new forest-world sections don't
-   re-hardcode the palette. Fixed, not themed: no dark-mode variant. */
-:root {
-  --forest-sky: #b3dbed;
-  --forest-green: #3e6155;
-  --forest-brown: #716444;
-  --forest-base: #e6e7e8;
-  --forest-ink: #26302e;
-  /* Lightened brown: the "active/current" accent on dark green surfaces
-     (rail nav, mobile topbar), where the base brown reads too close in
-     luminance to the green background. Sky blue stays a secondary accent
-     only (Shipped's status dots, focus rings) — brown is the primary one. */
-  --forest-brown-light: color-mix(in srgb, var(--forest-brown) 60%, var(--forest-base));
+/* ---------- Base ---------- */
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--statusbar-h) + 24px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.mono {
+  font-family: var(--font-mono);
+}
+::selection {
+  background: rgba(168, 85, 247, 0.45);
+  color: #fff;
 }
 
-@layer base {
-  * {
-    border-color: var(--line);
-  }
+:where(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--tick);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
 
-  html {
-    scroll-behavior: smooth;
-  }
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  padding: 13px 16px;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 12px;
+}
 
-  body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body), system-ui, sans-serif;
-    font-size: 1.0625rem; /* 17px */
-    line-height: 1.62;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  /* Offsets all page content for the fixed vertical rail (see Header.tsx),
-     which only renders at this breakpoint. */
-  @media (min-width: 1024px) {
-    body {
-      padding-left: 72px;
-    }
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display), Georgia, serif;
-    font-optical-sizing: auto;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-
-  /* The mono thread: eyebrows, dates, status tags, field labels, logs. */
-  .u-mono {
-    font-family: var(--font-mono), ui-monospace, monospace;
-  }
-
-  ::selection {
-    background: var(--primary);
-    color: var(--on-primary);
-  }
-
-  a {
-    color: var(--primary-strong);
-    text-underline-offset: 0.18em;
-  }
-
-  /* Visible focus for keyboard users, on everything interactive. */
-  :where(a, button, [tabindex], input, select, textarea):focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-    border-radius: 3px;
+/* ---------- Layout ---------- */
+.container-x {
+  width: 100%;
+  max-width: calc(var(--content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  position: relative;
+  padding-block: 88px;
+}
+@media (min-width: 768px) {
+  .section {
+    padding-block: 120px;
   }
 }
 
-@layer components {
-  /* Skip link, visually hidden until focused. */
-  .skip-link {
-    position: absolute;
-    left: 0.75rem;
-    top: 0.75rem;
-    z-index: 100;
-    transform: translateY(-160%);
-    background: var(--primary);
-    color: var(--on-primary);
-    padding: 0.6rem 0.9rem;
-    border-radius: 6px;
-    font-family: var(--font-mono), monospace;
-    font-size: 0.8125rem;
-    transition: transform 0.15s ease;
-  }
-  .skip-link:focus {
-    transform: translateY(0);
-  }
-
-  /* Narrow reading column for prose (~65ch). */
-  .reading {
-    max-width: 65ch;
-  }
-
-  /* Signature motif A: extraction annotation (OCR bounding box).
-     Sharp corners are intentional; do not round these. */
-  .extraction {
-    position: relative;
-    border: 1px solid var(--primary);
-    border-radius: 0;
-    padding: 0.55rem 0.8rem 0.6rem;
-    background: var(--accent-tint);
-  }
-  .extraction__label {
-    display: block;
-    font-family: var(--font-mono), monospace;
-    font-size: 0.625rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--primary-strong);
-    margin-bottom: 0.15rem;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-family: var(--font-body), sans-serif;
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 0.62rem 1.05rem;
-    border-radius: 7px;
-    line-height: 1;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-  .btn--primary {
-    background: var(--primary);
-    color: var(--on-primary);
-    border: 1px solid var(--primary);
-  }
-  .btn--primary:hover {
-    background: var(--primary-strong);
-    border-color: var(--primary-strong);
-  }
-  .btn--ghost {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--line);
-  }
-  .btn--ghost:hover {
-    border-color: var(--primary);
-    color: var(--primary-strong);
-  }
-
-  .status-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--font-mono), monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: lowercase;
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    border: 1px solid var(--line);
-    color: var(--muted);
-  }
-  .status-tag__dot {
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 50%;
-    background: currentColor;
-  }
-  .status-tag--live {
-    color: var(--primary-strong);
-    border-color: var(--primary);
-  }
-
-  /* One scroll-reveal style, used everywhere: fade + 12px rise, once. */
-  .reveal {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 350ms ease-out, transform 350ms ease-out;
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  .reveal--visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Card-hover echo of the extraction motif: a thin box draws around the
-     card title on hover/focus, with a small field: tag above it. */
-  .card-hover-box {
-    position: relative;
-    display: inline-block;
-  }
-  .card-hover-box::before {
-    content: "";
-    position: absolute;
-    inset: -0.3rem -0.5rem;
-    border: 1px solid var(--primary);
-    opacity: 0;
-    transform: scaleX(0.92);
-    transition: opacity 150ms ease-out, transform 150ms ease-out;
-    pointer-events: none;
-  }
-  .card-hover-box__tag {
-    position: absolute;
-    left: -0.5rem;
-    top: -1.35rem;
-    opacity: 0;
-    transform: translateY(2px);
-    transition: opacity 150ms ease-out, transform 150ms ease-out;
-    pointer-events: none;
-    white-space: nowrap;
-  }
-  :where(.card-hover-trigger):hover .card-hover-box::before,
-  :where(.card-hover-trigger):focus-within .card-hover-box::before {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-  :where(.card-hover-trigger):hover .card-hover-box__tag,
-  :where(.card-hover-trigger):focus-within .card-hover-box__tag {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* One-shot horizontal scan-line sweep on the featured BriefPilot card,
-     the first time it enters the viewport. Never loops. */
-  .scan-sweep {
-    position: relative;
-    overflow: hidden;
-  }
-  .scan-sweep::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent, var(--accent-tint) 45%, transparent 90%);
-    transform: translateX(-110%);
-    pointer-events: none;
-  }
-  .scan-sweep--play::after {
-    animation: scan-sweep-once 1100ms ease-out 1;
-  }
-  @keyframes scan-sweep-once {
-    from {
-      transform: translateX(-110%);
-    }
-    to {
-      transform: translateX(110%);
-    }
-  }
-
-  /* ADR / decision card hover: lift + border brightens. No flips. */
-  .adr-hover {
-    transition: transform 150ms ease-out, border-color 150ms ease-out;
-  }
-  .adr-hover:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary);
-  }
-
-  /* Vertical timeline draw: the connecting line grows to full height once
-     the section scrolls into view. */
-  .timeline-line {
-    width: 1px;
-    height: 0%;
-    background: var(--line);
-    transition: height 900ms ease-out;
-  }
-  .timeline-line--visible {
-    height: 100%;
-  }
-  .timeline-dot {
-    opacity: 0.35;
-    transition: opacity 300ms ease-out;
-  }
-  .timeline-dot--active {
-    opacity: 1;
-  }
-
-  /* Desktop rail background: the forest green, so the site's persistent nav
-     carries the same accent used across Hero/Shipped/Featured Work rather
-     than the sitewide beige. Scoped to this one element (bg-bg elsewhere,
-     e.g. Contact/buttons, is untouched) — light foreground colors below are
-     calibrated for this green, not the sitewide tokens. */
-  .site-rail {
-    background: var(--forest-green);
-  }
-  .site-rail__monogram {
-    color: #fff;
-  }
-  .site-rail__divider {
-    background: rgba(255, 255, 255, 0.22);
-  }
-  .site-rail__icon {
-    color: rgba(255, 255, 255, 0.65);
-  }
-  .site-rail__icon:hover {
-    color: #fff;
-  }
-  .site-rail a:focus-visible {
-    outline: 2px solid var(--forest-sky);
-    outline-offset: 2px;
-  }
-
-  /* Mobile top bar (<1024px): same green surface as the desktop rail, same
-     light foreground treatment. */
-  .site-rail__wordmark {
-    color: #fff;
-  }
-  .site-rail__wordmark-accent {
-    color: var(--forest-brown-light);
-  }
-  .site-rail__navlink {
-    color: rgba(255, 255, 255, 0.7);
-  }
-  .site-rail__navlink:hover {
-    color: #fff;
-  }
-
-  /* The vertical rail's nav links. Rotated via writing-mode only; the
-     underlying <a> keeps normal DOM order and the global focus-visible
-     outline (see @layer base) still applies. No ancestor here uses
-     overflow: hidden, so that outline is never clipped by the rotation. */
-  .rail-link {
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-    letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.65);
-    opacity: 0.85;
-    transition: color 150ms ease-out, opacity 150ms ease-out;
-  }
-  .rail-link:hover {
-    color: #fff;
-    opacity: 1;
-  }
-  .rail-link.rail-link--active {
-    color: var(--forest-brown-light);
-    opacity: 1;
-  }
-
-  /* ---- Forest-scene hero (round 5, from ariba-hero-final.html) ---- *
-   * Everything here is scoped under .hero-forest; the sitewide theme
-   * tokens and typography are never touched. Palette values are the
-   * locked hexes, hardcoded (this scene is a fixed palette, not themed). */
-  .hero-forest {
-    font-family: "Instrument Sans Variable", system-ui, -apple-system, sans-serif;
-    color: #26302e;
-    background-color: #e6e7e8;
-  }
-  .hero-forest__display {
-    font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
-    font-optical-sizing: auto;
-    letter-spacing: -0.01em;
+/* Type scale (brief §2): hero h1 60/40, h2 40 to 48, h3 22 to 26. */
+.h1 {
+  font-size: 40px;
+  line-height: 1.08;
+}
+@media (min-width: 768px) {
+  .h1 {
+    font-size: 60px;
     line-height: 1.04;
   }
-  .hero-forest__eyebrow {
-    font-size: 0.82rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--forest-brown);
-    font-weight: 500;
-  }
-  .hero-forest__eyebrow b {
-    color: #26302e;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-  }
-  .hero-forest__h1 {
-    font-weight: 440;
-    font-size: clamp(2.3rem, 4.6vw, 3.6rem);
-    color: #26302e;
-  }
-  .hero-forest__subline {
-    font-size: clamp(1rem, 1.15vw, 1.08rem);
-    line-height: 1.55;
-    color: rgba(38, 48, 46, 0.7);
-    max-width: 52ch;
-  }
-  .hero-forest__subline b {
-    color: #26302e;
-    font-weight: 600;
-  }
-  /* Subhead paragraphs: gap from the spacing scale (0.75rem = Tailwind 3). */
-  .hero-forest__subline p + p,
-  .hero-forest__subline-more > p:first-child {
-    margin-top: 0.75rem;
-  }
-  /* Mobile "Read more": text button in the hero's bottle green, modelled
-     on the site's underlined text links. Hidden at 640px and up, where all
-     paragraphs always show. */
-  .hero-forest__more {
-    margin-top: 0.5rem;
-    padding: 0;
-    background: none;
-    border: 0;
-    cursor: pointer;
-    font: inherit;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--forest-green);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .hero-forest__more:hover {
-    color: #345248;
-  }
-  @media (max-width: 639.98px) {
-    .hero-forest__subline-more[data-expanded="false"] {
-      display: none;
-    }
-  }
-  @media (min-width: 640px) {
-    .hero-forest__more {
-      display: none;
-    }
-  }
-  .hero-forest__cue {
-    font-size: 0.82rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(38, 48, 46, 0.55);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-weight: 500;
-  }
+}
+.h2 {
+  font-size: clamp(32px, 4.4vw, 46px);
+  line-height: 1.1;
+}
+.h3 {
+  font-size: clamp(22px, 2vw, 25px);
+  line-height: 1.2;
+}
 
-  /* Legibility scrim: page-base color bleeding into the scene, soft fade,
-     never a hard-edged box. Horizontal on desktop, vertical on mobile. */
-  /* Round 18: the text column moved from flush-left to horizontally
-     centered (mx-auto in Hero.tsx), so the legibility scrim needed to
-     recenter with it — a directional left-to-right gradient tuned for
-     flush-left text would leave the now-centered column's right half
-     under-covered. Same principle as before (soft haze, not a hard-edged
-     box), just an ellipse centered on the text instead of a left-to-right
-     sweep. */
-  .hero-forest__scrim {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: radial-gradient(
-      ellipse 55% 68% at 50% 50%,
-      #e6e7e8 0%,
-      rgba(230, 231, 232, 0.88) 42%,
-      rgba(230, 231, 232, 0.5) 64%,
-      rgba(230, 231, 232, 0.16) 82%,
-      rgba(230, 231, 232, 0) 96%
-    );
-  }
-  @media (max-width: 860px) {
-    .hero-forest__scrim {
-      background: linear-gradient(
-        180deg,
-        #e6e7e8 0%,
-        rgba(230, 231, 232, 0.9) 30%,
-        rgba(230, 231, 232, 0.58) 50%,
-        rgba(230, 231, 232, 0.2) 68%,
-        rgba(230, 231, 232, 0) 82%
-      );
-    }
-  }
+/* ---------- Eyebrows, gradient text, dots ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.accent-pink {
+  --accent: var(--pink);
+  --accent-text: var(--pink);
+}
+.accent-purple {
+  --accent: var(--purple);
+  --accent-text: var(--purple-text);
+}
+.accent-blue {
+  --accent: var(--blue);
+  --accent-text: var(--blue-text);
+}
+.accent-orange {
+  --accent: var(--orange);
+  --accent-text: var(--orange-text);
+}
+.text-accent {
+  color: var(--accent-text);
+}
+.neon-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  flex: none;
+}
 
-  /* Sky-blue focus ring on hero interactive elements (brief §8). Beats the
-     global --primary focus-visible rule, which uses :where() (0 specificity). */
-  .hero-forest a:focus-visible,
-  .hero-forest button:focus-visible {
-    outline: 3px solid #b3dbed;
-    outline-offset: 2px;
-  }
+/* ---------- Glass ---------- */
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+}
+.glass-dark {
+  background: var(--glass-dark);
+}
+.glass-sm {
+  border-radius: 10px;
+}
 
-  .hero-forest__btn {
-    font-size: 0.98rem;
-    font-weight: 600;
-    border-radius: 10px;
-    padding: 0.72rem 1.25rem;
-    border: 1px solid transparent;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
-  }
-  .hero-forest__btn--primary {
-    background: #3e6155;
-    color: #fff;
-    box-shadow:
-      0 1px 2px rgba(20, 30, 25, 0.15),
-      0 6px 16px -6px rgba(20, 30, 25, 0.35),
-      0 14px 28px -10px rgba(20, 30, 25, 0.3);
-  }
-  .hero-forest__btn--primary:hover {
-    background: #345248;
-  }
-  .hero-forest__btn--ghost {
-    background: transparent;
-    color: #26302e;
-    border-color: rgba(38, 48, 46, 0.12);
-  }
-  .hero-forest__btn--ghost:hover {
-    background: rgba(179, 219, 237, 0.35);
-    border-color: rgba(38, 48, 46, 0.22);
-  }
+/* Gradient stroke: reserved for the one key element per section. The
+   ::before draws only the border ring (mask-composite), so the panel keeps
+   its glass fill. */
+.g-stroke {
+  position: relative;
+  border-color: transparent;
+}
+.g-stroke::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--gradient-stroke);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
 
-  /* Quick-facts card (round 15): one unified card of label/value rows,
-     replacing the old standalone pill + three separate boxes. Panel style
-     (radius/background/border/shadow) reused token-for-token from My
-     Path's detail box (.staircase-step__box) — the site's one existing
-     translucent panel of this kind. Row structure (grid columns, label/
-     value split) reused from Shipped's .shipped-forest__row. */
-  .hero-forest__quickcard {
-    max-width: 560px;
-    border-radius: 16px;
-    background: rgba(240, 241, 240, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow:
-      0 2px 5px rgba(20, 26, 22, 0.18),
-      0 22px 44px -14px rgba(20, 26, 22, 0.4);
-  }
-  .hero-forest__quickrow {
-    display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: 0.75rem;
-    padding: 0.85rem 1.1rem;
-    border-bottom: 1px solid rgba(38, 48, 46, 0.12);
-  }
-  @media (min-width: 640px) {
-    .hero-forest__quickrow {
-      grid-template-columns: 6.5rem 1fr;
-    }
-  }
-  .hero-forest__quickrow:last-child {
-    border-bottom: none;
-  }
-  .hero-forest__quickrow-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--forest-brown);
-    font-weight: 600;
-    padding-top: 0.15rem;
-  }
-  .hero-forest__quickrow-value {
-    color: #26302e;
-  }
-  /* Availability's value gets the same sky-blue "live" status dot used for
-     promoted/current states elsewhere (Shipped's fork stops, My Path's
-     connector dots) — this is the one quick fact that's a live status, not
-     a static fact like location or languages. */
-  .hero-forest__quickrow-value--live {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .hero-forest__quickrow-value--live::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--forest-sky);
-    box-shadow: 0 0 0 3px rgba(179, 219, 237, 0.4);
-    flex: none;
-  }
+/* ---------- Buttons and links ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.6);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+.btn-primary:hover {
+  background: rgba(168, 85, 247, 0.14);
+  box-shadow:
+    0 0 24px rgba(168, 85, 247, 0.35),
+    0 0 48px rgba(255, 79, 176, 0.18);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+}
+.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.is-disabled:hover {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  box-shadow: none;
+}
+.mono-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--tick);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.mono-link:hover {
+  color: #fff;
+}
+.mono-link > span {
+  border-bottom: 1px solid rgba(147, 180, 255, 0.4);
+}
 
-  /* Flag-only, styled like the hero's other buttons (.hero-forest__btn--ghost):
-     same radius, border, and hover tint, just icon-sized. No pill/segmented-
-     control chrome, no text label — the flags carry the meaning. */
-  .hero-forest__lang {
-    display: inline-flex;
-    gap: 0.4rem;
-  }
-  .hero-forest__lang button {
-    font-size: 1.05rem;
-    line-height: 1;
-    background: transparent;
-    border: 1px solid rgba(38, 48, 46, 0.12);
-    border-radius: 10px;
-    padding: 0.5rem 0.6rem;
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease;
-  }
-  /* Brown for the active/selected state, the same accent role it plays for
-     the nav rail's current-page link — green and sky are already spoken for
-     (pill / focus rings) elsewhere in the hero. */
-  .hero-forest__lang button[aria-pressed="true"] {
-    background: rgba(113, 100, 68, 0.12);
-    border-color: rgba(113, 100, 68, 0.4);
-  }
-  .hero-forest__lang button:not([aria-pressed="true"]):hover {
-    background: rgba(179, 219, 237, 0.35);
-    border-color: rgba(38, 48, 46, 0.22);
-  }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-sec);
+  line-height: 1.35;
+}
 
-  /* Scroll-cue arrow bob. The global reduced-motion rule below stops it. */
-  .hero-forest__arrow {
-    display: inline-block;
-    animation: hero-bob 2.4s ease-in-out infinite;
-  }
-  @keyframes hero-bob {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(4px);
-    }
-  }
+/* Tooltip for disabled "Coming soon" buttons. */
+.has-tip {
+  position: relative;
+}
+.has-tip[data-tip]:hover::after,
+.has-tip[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #1a1a1f;
+  border: 1px solid var(--glass-border);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 5;
+}
 
-  /* ---- Shipped: forest-path section (round 6) ---- *
-   * Continues the Hero's forest world via the --forest-* tokens above.
-   * Fixed palette, not themed: same reasoning as .hero-forest. */
-  .shipped-forest {
-    font-family: "Instrument Sans Variable", system-ui, -apple-system, sans-serif;
-    color: var(--forest-ink);
-    background-color: var(--forest-base);
-  }
-  .shipped-forest__display {
-    font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
-    font-optical-sizing: auto;
-  }
-  .shipped-forest__eyebrow {
-    font-size: 0.82rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--forest-green);
-    font-weight: 500;
-  }
-  .shipped-forest__heading {
-    font-weight: 440;
-    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
-    letter-spacing: -0.01em;
-    line-height: 1.08;
-    color: var(--forest-ink);
-  }
-  .shipped-forest__supporting {
-    font-size: clamp(1rem, 1.1vw, 1.05rem);
-    line-height: 1.55;
-    color: rgba(38, 48, 46, 0.7);
-    max-width: 52ch;
-  }
+/* ---------- Backdrop: starfield + nebulae ---------- */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.page {
+  position: relative;
+  z-index: 1;
+  /* Nebulae deliberately bleed past the edges; clip (not hidden) keeps
+     position: sticky working inside. */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+.nebula {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.16;
+  z-index: -1;
+}
+.nebula-purple {
+  background: radial-gradient(closest-side, var(--purple), transparent);
+}
+.nebula-blue {
+  background: radial-gradient(closest-side, var(--blue), transparent);
+}
+.nebula-pink {
+  background: radial-gradient(closest-side, var(--pink), transparent);
+}
+.nebula-orange {
+  background: radial-gradient(closest-side, var(--orange), transparent);
+}
 
-  /* Stop row: growth frame beside its card on desktop, stacked on mobile. */
-  .shipped-forest__stop {
-    display: grid;
-    grid-template-columns: 96px 1fr;
-    gap: 1.75rem;
-    align-items: start;
+/* Page transition: a 300ms fade (the star "warp" lives in Starfield). */
+.page-enter {
+  animation: page-fade 300ms ease-out backwards;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
   }
-  @media (max-width: 640px) {
-    .shipped-forest__stop {
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
-    }
-    .shipped-forest__frame-wrap {
-      width: 68px;
-      margin: 0 auto;
-    }
-  }
-  .shipped-forest__frame-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .shipped-forest__card-title {
-    font-weight: 440;
-    font-size: 1.15rem;
-    color: var(--forest-ink);
-  }
-  .shipped-forest__card-subtitle {
-    font-size: 0.85rem;
-    color: rgba(38, 48, 46, 0.55);
-    margin-top: 0.15rem;
-  }
-  /* Visible by default (no-JS default: always shown). JS adds .is-pending
-     right after mount if the card hasn't scrolled into view yet, then removes
-     it once it has, so the card fades/lifts in on trigger instead of on load. */
-  .shipped-forest__card {
+  to {
     opacity: 1;
-    transform: none;
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .shipped-forest__card.is-pending {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  .shipped-forest__row {
-    display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: 0.75rem;
-  }
-  @media (min-width: 640px) {
-    .shipped-forest__row {
-      grid-template-columns: 6.5rem 1fr;
-    }
-  }
-  .shipped-forest__row-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--forest-green);
-    padding-top: 0.15rem;
-  }
-  .shipped-forest__row-value {
-    color: var(--forest-ink);
-    opacity: 0.88;
-  }
-
-  /* Micro-flow: quiet chips, never competes with the Decision row's text. */
-  .shipped-forest__flow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.3rem;
-    margin-top: 0.4rem;
-  }
-  .shipped-forest__chip {
-    font-size: 0.68rem;
-    line-height: 1.4;
-    padding: 0.12rem 0.5rem;
-    /* Same radius as Featured Work's tech chips (.work-valley__chip) —
-       rounded rect, not a full pill. */
-    border-radius: 8px;
-    background: rgba(62, 97, 85, 0.07);
-    border: 1px solid rgba(62, 97, 85, 0.2);
-    color: var(--forest-green);
-    white-space: nowrap;
-  }
-  .shipped-forest__flow-arrow {
-    color: rgba(38, 48, 46, 0.32);
-    font-size: 0.72rem;
-  }
-
-  .shipped-forest__status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.78rem;
-    color: rgba(38, 48, 46, 0.6);
-    margin-top: 1rem;
-  }
-  .shipped-forest__status::before {
-    content: "";
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--forest-green);
-    flex: none;
-  }
-  /* Promoted (fork) stops use the sky-blue "upward" accent, per the palette's
-     designated role, instead of the green "adopted/holding" accent. */
-  .shipped-forest__status--fork::before {
-    background: var(--forest-sky);
-    box-shadow: 0 0 0 3px rgba(179, 219, 237, 0.4);
-  }
-
-  .shipped-forest__closing {
-    font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
-    font-style: italic;
-    font-optical-sizing: auto;
-    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
-    color: rgba(38, 48, 46, 0.75);
-    text-align: center;
-  }
-
-  /* Growth frame: fine-line SVG, drawn via stroke-dashoffset. Colors keep the
-     same accent split as the status dot: green for stem/leaves/roots (grown,
-     holding), sky blue only for the fork's upward branches (promoted). */
-  .shipped-forest__growth-soil {
-    stroke: var(--forest-brown);
-    stroke-width: 1;
-    opacity: 0.45;
-    fill: none;
-  }
-  .shipped-forest__growth-stem {
-    stroke: var(--forest-green);
-    stroke-width: 2;
-    fill: none;
-    stroke-linecap: round;
-    transition: stroke-dashoffset 0.7s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .shipped-forest__growth-leaf {
-    stroke: var(--forest-green);
-    stroke-width: 1.5;
-    fill: none;
-    stroke-linecap: round;
-    transition: stroke-dashoffset 0.55s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .shipped-forest__growth-root {
-    stroke: var(--forest-brown);
-    stroke-width: 1.5;
-    fill: none;
-    stroke-linecap: round;
-    transition: stroke-dashoffset 0.6s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .shipped-forest__growth-fork {
-    stroke: var(--forest-sky);
-    stroke-width: 1.7;
-    fill: none;
-    stroke-linecap: round;
-    transition: stroke-dashoffset 0.65s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  /* Ambient leaves: very light continuity layer, subordinate to the growth
-     reveal. Pure CSS drift; the reduced-motion query below stops it, and the
-     component itself skips rendering entirely when motion is reduced. */
-  .shipped-forest__ambient-leaf {
-    position: absolute;
-    opacity: 0.16;
-    color: var(--forest-green);
-    animation: shipped-leaf-drift 14s ease-in-out infinite;
-  }
-  @keyframes shipped-leaf-drift {
-    0%,
-    100% {
-      transform: translate(0, 0) rotate(0deg);
-    }
-    50% {
-      transform: translate(6px, 14px) rotate(8deg);
-    }
-  }
-
-  /* ---- Featured work: "the valley," boxed (round 9) ---- *
-   * Two elevated cards side by side, each carrying the forest atmosphere as
-   * its own background — not the whole section (that read as too much page
-   * for round 8's full-bleed sticky-scroll version). Section itself sits on
-   * the plain light gray the cards are elevated above. Reuses --forest-*
-   * tokens and Fraunces/Instrument Sans. No landform shapes anywhere: light
-   * and color only. Server-rendered by default (no scroll mechanism left to
-   * gate behind JS), so this is trivially readable with JS off. */
-  .work-valley {
-    background: var(--forest-base);
-  }
-  .work-valley__display {
-    font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
-    font-optical-sizing: auto;
-  }
-  .work-valley__intro {
-    max-width: 640px;
-  }
-  .work-valley__eyebrow {
-    font-size: 0.8rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--forest-green);
-    font-weight: 500;
-  }
-  .work-valley__heading {
-    font-weight: 440;
-    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
-    letter-spacing: -0.01em;
-    color: var(--forest-ink);
-    margin-top: 0.4rem;
-  }
-
-  /* Flex, not grid: wraps to however many fit per row and — critically —
-     centers a lone leftover card on its own row (round 10: 2 up top, 1
-     centered below with three projects) without any nth-child hackery.
-     Still holds any number of cards with zero layout changes. */
-  .work-valley__grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2rem;
-  }
-
-  /* The "3D box": soft rounded corners, a layered elevation shadow so it
-     reads as a card sitting above the page, forest atmosphere inside. */
-  .work-valley__card {
-    position: relative;
-    overflow: hidden;
-    border-radius: 26px;
-    min-height: 420px;
-    flex: 1 1 320px;
-    max-width: 460px;
-    display: flex;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--forest-green) 55%, var(--forest-base)) 0%,
-      var(--forest-green) 55%,
-      color-mix(in srgb, var(--forest-green) 60%, var(--forest-ink)) 100%
-    );
-    box-shadow:
-      0 1px 2px rgba(20, 24, 22, 0.18),
-      0 10px 24px -8px rgba(20, 24, 22, 0.4),
-      0 28px 56px -16px rgba(20, 24, 22, 0.45);
-    transition: transform 300ms ease-out, box-shadow 300ms ease-out;
-  }
-  /* Lifts a little further off the page on hover, the same "3D box"
-     reasoning taken one step further: it already reads as raised, so
-     hovering just raises it more. */
-  .work-valley__card:hover {
-    transform: translateY(-8px);
-    box-shadow:
-      0 1px 2px rgba(20, 24, 22, 0.18),
-      0 16px 30px -8px rgba(20, 24, 22, 0.45),
-      0 36px 64px -16px rgba(20, 24, 22, 0.5);
-  }
-  .work-valley__card-content {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    padding: 2.25rem;
-    color: #fff;
-    font-family: "Instrument Sans Variable", system-ui, -apple-system, sans-serif;
-  }
-
-  .work-valley__marker {
-    font-size: 0.85rem;
-    letter-spacing: 0.03em;
-    color: rgba(255, 255, 255, 0.75);
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
-  }
-  .work-valley__title {
-    margin-top: 0.4rem;
-    font-weight: 440;
-    font-size: clamp(1.6rem, 3.4vw, 2.3rem);
-    color: #fff;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-  }
-  .work-valley__summary,
-  .work-valley__detail {
-    margin-top: 0.9rem;
-    color: rgba(255, 255, 255, 0.88);
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
-    max-width: 58ch;
-  }
-  .work-valley__detail {
-    margin-top: 0.7rem;
-    color: rgba(255, 255, 255, 0.75);
-  }
-
-  .work-valley__stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin-top: 0.9rem;
-  }
-  .work-valley__chip {
-    font-size: 0.72rem;
-    padding: 0.15rem 0.55rem;
-    /* The site's standard block radius (rounded-card is 7px), nudged up a
-       touch to sit comfortably inside the card's own 26px corners without
-       reading as a full pill. */
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    color: #fff;
-    white-space: nowrap;
-    transition: background 200ms ease-out, border-color 200ms ease-out;
-  }
-  .work-valley__chip:hover {
-    background: rgba(255, 255, 255, 0.22);
-    border-color: rgba(255, 255, 255, 0.5);
-  }
-
-  .work-valley__links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.25rem;
-    margin-top: 1.2rem;
-  }
-  .work-valley__link {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
-  }
-  .work-valley__link:hover {
-    color: var(--forest-sky);
-  }
-  .work-valley a:focus-visible,
-  .work-valley button:focus-visible {
-    outline: 3px solid var(--forest-sky);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
-
-  /* Video lightbox: native <dialog>, dark-green scrim (not black), manual
-     class-driven fade since <dialog> has no built-in open/close transition. */
-  .work-valley__dialog {
-    padding: 0;
-    border: none;
-    border-radius: 12px;
-    background: transparent;
-    max-width: min(90vw, 480px);
-    max-height: 85vh;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-  .work-valley__dialog.is-open {
-    opacity: 1;
-  }
-  .work-valley__dialog::backdrop {
-    background: color-mix(in srgb, var(--forest-ink) 85%, black);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-  .work-valley__dialog.is-open::backdrop {
-    opacity: 0.85;
-  }
-  .work-valley__dialog-inner {
-    position: relative;
-    max-height: 85vh;
-    display: flex;
-  }
-  .work-valley__dialog-video {
-    max-height: 85vh;
-    width: auto;
-    max-width: 100%;
-    border-radius: 12px;
-    display: block;
-  }
-  .work-valley__dialog-close {
-    position: absolute;
-    top: -0.75rem;
-    right: -0.75rem;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    border: none;
-    background: var(--forest-ink);
-    color: #fff;
-    font-size: 1.25rem;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* --------------------------------------------------------------- *
-   * My Path (round 11): the career staircase. Same forest world as
-   * Shipped/Featured Work via the shared --forest-* tokens and Fraunces/
-   * Instrument Sans, with its own exact atmosphere hexes painted by
-   * StaircaseAtmosphere.tsx. No illustrated landform: light, color, a
-   * brown staircase and a spine, nothing else drawn.
-   * --------------------------------------------------------------- */
-  .staircase {
-    position: relative;
-    overflow: hidden;
-    background: var(--forest-green);
-  }
-  .staircase__content {
-    position: relative;
-    z-index: 2;
-  }
-  .staircase__display {
-    font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
-    font-optical-sizing: auto;
-  }
-  .staircase__eyebrow {
-    font-size: 0.8rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--forest-sky);
-    font-weight: 500;
-  }
-  .staircase__hook {
-    font-weight: 440;
-    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
-    letter-spacing: -0.01em;
-    color: #fff;
-    margin-top: 0.4rem;
-  }
-  .staircase__intro {
-    max-width: 640px;
-    margin-top: 1rem;
-    color: rgba(255, 255, 255, 0.82);
-  }
-
-  /* The list of steps. Positioned so the spine (an absolutely-placed line)
-     can run down its centre on desktop, its left edge on mobile. */
-  .staircase__list {
-    position: relative;
-    margin-top: 4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 3.5rem;
-  }
-  .staircase__spine {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 1px;
-    height: 0%;
-    background: rgba(255, 255, 255, 0.28);
-    transition: height 1100ms ease-out;
-    pointer-events: none;
-  }
-  .staircase__spine--visible {
-    height: 100%;
-  }
-
-  /* One step: a 3-column grid (detail / tread / detail) so the box in use
-     alternates side while the connector gap to the centre column — and
-     therefore the connector line's length — never changes. */
-  .staircase-step {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 150px 1fr;
-    column-gap: 2rem;
-    align-items: start;
-    opacity: 1;
-    transform: none;
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .staircase-step.is-pending {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  .staircase-step__centre {
-    grid-column: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .staircase-step__tread {
-    position: relative;
-    width: 92px;
-    height: 24px;
-    border-radius: 5px;
-    background: var(--forest-brown);
-    box-shadow:
-      0 5px 0 0 color-mix(in srgb, var(--forest-brown) 62%, #000),
-      0 10px 16px -4px rgba(20, 24, 22, 0.5);
-  }
-  .staircase-step__tread::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 7px;
-    border-radius: 5px 5px 0 0;
-    background: #8a7a56;
-  }
-  /* The leaf marker: a small diagonal stone-green-gray leaf sitting on the
-     tread, tip up, tilted per spec (~-38deg). */
-  .staircase-step__leaf {
-    position: absolute;
-    left: 50%;
-    top: -14px;
-    width: 15px;
-    height: 21px;
-    transform: translateX(-50%) rotate(-38deg);
-  }
-  .staircase-step__leaf path {
-    fill: #5a7d70;
-  }
-  .staircase-step__leaf line {
-    stroke: #3f5c52;
-    stroke-width: 1;
-    opacity: 0.55;
-  }
-  .staircase-step__roleyear--desktop {
-    margin-top: 0.85rem;
-  }
-  .staircase-step__roleyear--mobile {
-    display: none;
-  }
-  .staircase-step__role {
-    display: block;
-    font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
-    font-optical-sizing: auto;
-    font-size: 1.05rem;
-    color: #fff;
-  }
-  /* Step 4's role, until the real CV/LinkedIn title is supplied: reads
-     visibly as unfinished rather than as a real claim, echoing the site's
-     OwnerTodo convention without a full block treatment in this tight
-     inline slot. */
-  .staircase-step__role--todo {
-    color: rgba(255, 255, 255, 0.55);
-    font-style: italic;
-    text-decoration: underline;
-    text-decoration-style: dashed;
-    text-decoration-color: rgba(255, 255, 255, 0.4);
-    text-underline-offset: 3px;
-  }
-  .staircase-step__year {
-    display: block;
-    font-family: "Instrument Sans Variable", system-ui, -apple-system, sans-serif;
-    font-size: 0.8rem;
-    color: var(--forest-sky);
-    margin-top: 0.2rem;
-  }
-
-  /* The detail box: warm off-white translucent panel, lifted off the
-     atmosphere behind it via a layered shadow. Justified toward the centre
-     column so the connector gap stays constant regardless of side. */
-  .staircase-step__box {
-    position: relative;
-    grid-row: 1;
-    max-width: 420px;
-    padding: 1.4rem 1.6rem;
-    border-radius: 16px;
-    background: rgba(240, 241, 240, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    box-shadow:
-      0 2px 5px rgba(20, 26, 22, 0.18),
-      0 22px 44px -14px rgba(20, 26, 22, 0.4);
-    font-family: "Instrument Sans Variable", system-ui, -apple-system, sans-serif;
-    color: var(--forest-ink);
-    transition: transform 300ms ease-out, box-shadow 300ms ease-out;
-  }
-  .staircase-step__box:hover {
-    transform: translateY(-5px);
-    box-shadow:
-      0 4px 8px rgba(20, 26, 22, 0.2),
-      0 28px 52px -14px rgba(20, 26, 22, 0.48);
-  }
-  .staircase-step[data-side="left"] .staircase-step__box {
-    grid-column: 1;
-    justify-self: end;
-  }
-  .staircase-step[data-side="right"] .staircase-step__box {
-    grid-column: 3;
-    justify-self: start;
-  }
-  /* Connector: a short line that spans only the column gap, from the box's
-     own edge toward the centre column, capped with a glowing dot right at
-     the box. It can never run under the box's text because it is not part
-     of the box's width, only this fixed-length extension outside it. */
-  .staircase-step__box::before,
-  .staircase-step__box::after {
-    content: "";
-    position: absolute;
-    top: 26px;
-  }
-  .staircase-step__box::before {
-    height: 1px;
-    width: 2rem;
-    background: rgba(255, 255, 255, 0.4);
-  }
-  .staircase-step__box::after {
-    width: 7px;
-    height: 7px;
-    margin-top: -3px;
-    border-radius: 50%;
-    background: var(--forest-sky);
-    box-shadow: 0 0 9px 2px rgba(179, 219, 237, 0.75);
-  }
-  .staircase-step[data-side="left"] .staircase-step__box::before {
-    right: -2rem;
-  }
-  .staircase-step[data-side="left"] .staircase-step__box::after {
-    right: calc(-2rem - 3.5px);
-  }
-  .staircase-step[data-side="right"] .staircase-step__box::before {
-    left: -2rem;
-  }
-  .staircase-step[data-side="right"] .staircase-step__box::after {
-    left: calc(-2rem - 3.5px);
-  }
-
-  .staircase-step__label {
-    font-family: "Geist Mono Variable", ui-monospace, monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--forest-brown);
-  }
-  /* On mobile, role + year move inside the (light) detail box instead of
-     sitting over the dark canvas, so they need dark-on-light colors here —
-     the desktop version above stays white/sky, unchanged, for the dark
-     centre column. */
-  .staircase-step__roleyear--mobile .staircase-step__role {
-    color: var(--forest-ink);
-  }
-  .staircase-step__roleyear--mobile .staircase-step__year {
-    color: rgba(38, 48, 46, 0.55);
-  }
-  .staircase-step__detail {
-    margin-top: 0.5rem;
-    line-height: 1.55;
-  }
-
-  .staircase__closing {
-    max-width: 720px;
-    margin: 5rem auto 0;
-    text-align: center;
-    font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
-    font-optical-sizing: auto;
-    font-style: italic;
-    font-size: clamp(1.3rem, 2.6vw, 1.8rem);
-    line-height: 1.5;
-    color: #fff;
-  }
-  .staircase__closing-punchline {
-    display: block;
-    margin-top: 0.6rem;
-    font-style: normal;
-    color: var(--forest-sky);
-  }
-
-  @media (max-width: 760px) {
-    .staircase__list {
-      gap: 2.25rem;
-      padding-left: 2.75rem;
-    }
-    .staircase__spine {
-      left: 0.6rem;
-    }
-    .staircase-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-    .staircase-step__centre {
-      flex: none;
-      width: 1.2rem;
-    }
-    .staircase-step__tread {
-      width: 44px;
-      height: 14px;
-      margin-left: -0.6rem;
-    }
-    .staircase-step__leaf {
-      width: 11px;
-      height: 16px;
-      top: -10px;
-    }
-    .staircase-step__roleyear--desktop {
-      display: none;
-    }
-    .staircase-step__roleyear--mobile {
-      display: block;
-      margin-bottom: 0.4rem;
-    }
-    .staircase-step__box {
-      max-width: none;
-      flex: 1;
-    }
-    .staircase-step[data-side="left"] .staircase-step__box,
-    .staircase-step[data-side="right"] .staircase-step__box {
-      grid-column: auto;
-      justify-self: auto;
-    }
-    .staircase-step__box::before,
-    .staircase-step__box::after {
-      display: none;
-    }
-  }
-
-  /* Closing line (round 14): same forest green as the left nav rail, so the
-     site's last note reads as part of the same persistent surface. */
-  .outro-forest {
-    background: var(--forest-green);
-    color: rgba(255, 255, 255, 0.85);
-  }
-  .outro-forest__link {
-    color: var(--forest-sky);
-  }
-  .outro-forest__link:hover {
-    color: #fff;
-  }
-  .outro-forest a:focus-visible {
-    outline: 3px solid var(--forest-sky);
-    outline-offset: 2px;
   }
 }
 
-/* Respect reduced-motion everywhere. The 3D hero handles this separately by
-   rendering only its final composed frame. */
+/* ---------- Status bar ---------- */
+.statusbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--statusbar-h);
+  border-bottom: 1px solid var(--hairline);
+  background: rgba(10, 10, 12, 0.72);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.statusbar a {
+  color: var(--text-sec);
+  text-decoration: none;
+}
+.statusbar a:hover,
+.statusbar a[aria-current="page"] {
+  color: #fff;
+}
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 10px var(--blue);
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+.mobile-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.mobile-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ---------- Trajectory rail (desktop only) ---------- */
+.rail {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: none;
+}
+@media (min-width: 1024px) {
+  .rail {
+    display: block;
+  }
+}
+.rail-star {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.rail-star > i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.rail-star[aria-current="true"] > i {
+  background: #fff;
+  transform: scale(1.7);
+  box-shadow:
+    0 0 8px #fff,
+    0 0 16px var(--purple);
+}
+.rail-label {
+  position: absolute;
+  left: 34px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-sec);
+  background: rgba(10, 10, 12, 0.8);
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  pointer-events: none;
+}
+.rail-star:hover .rail-label,
+.rail-star:focus-visible .rail-label {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Terminal ---------- */
+.terminal {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.75;
+  overflow: hidden;
+}
+.terminal pre {
+  font-family: inherit;
+  margin: 0;
+  white-space: pre;
+  overflow-x: auto;
+}
+@media (max-width: 480px) {
+  .terminal {
+    font-size: 12px;
+  }
+}
+.term-cmd {
+  color: #fff;
+}
+.term-ok {
+  color: var(--tick);
+}
+.term-info {
+  color: var(--purple-text);
+}
+/* With JS, lines start hidden and are revealed one by one; without JS (or
+   with reduced motion) they are all visible at once. */
+.js .term-line[data-shown="false"] {
+  visibility: hidden;
+}
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 4px;
+  vertical-align: -0.2em;
+  background: var(--text-2);
+  animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Space-time grid floor (hero) ---------- */
+.grid-floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 46%;
+  perspective: 420px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 92%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 92%);
+  z-index: 0;
+}
+.grid-floor > div {
+  position: absolute;
+  inset: -100% 0 0 0;
+  transform: rotateX(72deg);
+  transform-origin: 50% 100%;
+  background-image:
+    linear-gradient(to right, rgba(59, 107, 255, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.4) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-scroll 6s linear infinite;
+  opacity: 0.55;
+}
+@keyframes grid-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 64px;
+  }
+}
+
+/* ---------- Ribbon ---------- */
+.ribbon-wrap {
+  position: absolute;
+  pointer-events: none;
+}
+.ribbon-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.ribbon-canvas[data-ready="true"] {
+  opacity: 1;
+}
+.ribbon-svg {
+  transition: opacity 1.2s ease;
+}
+.ribbon-wrap[data-live="true"] .ribbon-svg {
+  opacity: 0;
+}
+
+/* ---------- Changelog / logs ---------- */
+.log-line {
+  transition:
+    opacity 0.4s ease,
+    color 0.4s ease;
+}
+
+/* ---------- Planet glyph ---------- */
+.planet-ring {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+}
+.world-card:hover .planet-ring {
+  animation: orbit 9s linear infinite;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- FAQ ---------- */
+.faq > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq > summary::-webkit-details-marker {
+  display: none;
+}
+.faq .faq-plus {
+  transition: transform 0.25s ease;
+}
+.faq[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+/* ---------- Range slider ---------- */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--orange), var(--purple), var(--blue));
+}
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--orange), var(--purple), var(--blue));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.8);
+}
+.range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.8);
+}
+
+/* Number inputs in the cost calculator. */
+.num-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: rgba(10, 10, 12, 0.6);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 18px;
+}
+.num-input:focus-visible {
+  border-color: var(--tick);
+}
+
+/* ---------- Process steps ---------- */
+.step-box {
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+}
+.step-bottleneck {
+  border-color: var(--orange);
+  box-shadow: 0 0 18px rgba(255, 138, 0, 0.25);
+}
+.step-auto {
+  border-color: var(--purple);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.22);
+}
+
+/* ---------- About constellation ---------- */
+.constellation-path {
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+/* ---------- Asset slot placeholder ---------- */
+.slot-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 33% 68%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 58% 30%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 76% 74%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 88% 18%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 22% 86%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 66% 52%, rgba(255, 255, 255, 0.45), transparent);
+  animation: slot-twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes slot-twinkle {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Video dialog ---------- */
+.video-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(92vw, 420px);
+  width: 100%;
+}
+.video-dialog::backdrop {
+  background: rgba(5, 5, 8, 0.82);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Reduced motion: everything visible at once, nothing moves ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1457,22 +794,10 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
-  /* The rule above already collapses durations; delays need their own reset
-     so the growth frame and card don't sit at a visible pause before
-     snapping to their final, fully-drawn state. */
-  .shipped-forest__growth-stem,
-  .shipped-forest__growth-leaf,
-  .shipped-forest__growth-root,
-  .shipped-forest__growth-fork,
-  .shipped-forest__card {
-    transition-delay: 0ms !important;
-  }
-  .shipped-forest__ambient-leaf {
-    display: none;
+  .js .term-line[data-shown="false"] {
+    visibility: visible;
   }
 }

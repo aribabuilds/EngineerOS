@@ -3,31 +3,20 @@ import { ImageResponse } from "next/og";
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-/**
- * Browser tab icon: the same "AA" monogram as the site rail's logo
- * (Header.tsx), on a circle in the same forest green used for the rail
- * background (--forest-green, #3e6155). Generated at build time via
- * next/og's ImageResponse, so no external image asset is needed.
- */
+/** Tab icon: a small neon planet on deep space. */
 export default function Icon() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#3e6155",
-          borderRadius: "50%",
-          color: "#fff",
-          fontSize: 30,
-          fontWeight: 600,
-          letterSpacing: "-0.02em",
-        }}
-      >
-        AA
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#0A0A0C", borderRadius: 14 }}>
+        <div
+          style={{
+            width: 34,
+            height: 34,
+            borderRadius: 34,
+            background: "linear-gradient(135deg, #FF4FB0, #A855F7 45%, #3B6BFF 80%, #FF8A00)",
+            boxShadow: "0 0 14px #A855F7",
+          }}
+        />
       </div>
     ),
     { ...size },
