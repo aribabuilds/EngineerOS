@@ -8,6 +8,7 @@ import Chips from "@/components/ui/Chips";
 import PrimaryCta from "@/components/ui/PrimaryCta";
 import QuoteCard from "@/components/ui/QuoteCard";
 import ConfigLink from "@/components/ui/ConfigLink";
+import CountUp from "@/components/ui/CountUp";
 import CostCalculator from "@/components/home/CostCalculator";
 import PlanetGlyph from "@/components/home/PlanetGlyph";
 
@@ -175,7 +176,9 @@ export function PackagesSection() {
               <article className={`glass ${pkg.featured ? "g-stroke" : ""} p-7`}>
                 <h3 className="h3">{pkg.name}</h3>
                 <p className="mono mt-2 text-[13px] text-muted">{pkg.duration}</p>
-                <p className="font-heading mt-5 text-[34px] font-bold tracking-[-0.02em] text-ink">{pkg.price}</p>
+                <p className="font-heading mt-5 text-[34px] font-bold tracking-[-0.02em] text-ink">
+                  <CountUp value={pkg.price} />
+                </p>
                 <ul className="mt-6 space-y-3">
                   {pkg.items.map((item) => (
                     <li key={item} className="accent-orange flex gap-3 text-[17px] text-sec">

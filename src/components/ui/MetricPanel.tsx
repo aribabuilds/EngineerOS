@@ -1,4 +1,5 @@
 import type { Metric } from "@/content/site";
+import CountUp from "@/components/ui/CountUp";
 
 export default function MetricPanel({ m }: { m: Metric }) {
   return (
@@ -9,7 +10,7 @@ export default function MetricPanel({ m }: { m: Metric }) {
       </p>
       <p className="mt-1.5 flex items-baseline justify-between gap-3">
         <span className="font-heading text-[30px] font-bold leading-none tracking-[-0.02em] text-ink">
-          {m.value}
+          <CountUp value={m.value} />
         </span>
         {m.unit ? <span className="mono text-right text-[11px] tracking-[0.08em] text-muted">{m.unit}</span> : null}
       </p>

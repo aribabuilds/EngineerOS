@@ -18,7 +18,8 @@ function rand(min: number, max: number) {
 
 /**
  * Fixed full-viewport starfield behind every page (brief §1): slow drift,
- * a few twinkling stars, per-layer scroll parallax, and a 300ms "warp"
+ * twinkling stars, an occasional shooting star, per-layer scroll parallax,
+ * and a 300ms "warp"
  * (stars stretch from the centre) on route changes. With reduced motion it
  * paints one still frame and never animates.
  */
@@ -51,7 +52,7 @@ export default function Starfield() {
           y: Math.random() * h,
           r: rand(l.r[0], l.r[1]),
           a: rand(l.a[0], l.a[1]),
-          tw: Math.random() < 0.12 ? rand(0.6, 1.4) : 0,
+          tw: Math.random() < 0.2 ? rand(0.6, 1.6) : 0,
           phase: Math.random() * Math.PI * 2,
         })),
       );
@@ -80,7 +81,7 @@ export default function Starfield() {
         for (const s of layers[li]) {
           const y = (((s.y - offset) % h) + h) % h;
           let alpha = s.a;
-          if (s.tw && !reduced) alpha *= 0.55 + 0.45 * Math.sin(t / 1000 * s.tw + s.phase);
+          if (s.tw && !reduced) alpha *= 0.4 + 0.6 * Math.sin(t / 1000 * s.tw + s.phase);
           if (warp > 0) {
             // Stretch each star into a short streak pointing away from centre.
             const k = Math.sin(warp * Math.PI) * 0.09 * (li + 1);
@@ -100,16 +101,60 @@ export default function Starfield() {
       });
     };
 
+    // An occasional shooting star: a short bright streak across the upper sky.
+    let shot: { x: number; y: number; vx: number; vy: number; start: number; dur: number } | null = null;
+    let nextShot = performance.now() + rand(3000, 5000);
+    const drawShot = (t: number) => {
+      if (!shot && t > nextShot) {
+        const dir = Math.random() < 0.5 ? -1 : 1;
+        const angle = rand(0.3, 0.6);
+        const speed = rand(0.7, 1.1);
+        shot = {
+          x: rand(w * 0.15, w * 0.85),
+          y: rand(h * 0.05, h * 0.4),
+          vx: Math.cos(angle) * speed * dir,
+          vy: Math.sin(angle) * speed,
+          start: t,
+          dur: rand(700, 1000),
+        };
+      }
+      if (!shot) return;
+      const p = (t - shot.start) / shot.dur;
+      if (p >= 1) {
+        shot = null;
+        nextShot = t + rand(6000, 13000);
+        return;
+      }
+      const hx = shot.x + shot.vx * (t - shot.start);
+      const hy = shot.y + shot.vy * (t - shot.start);
+      const len = 140;
+      const tx = hx - shot.vx * len;
+      const ty = hy - shot.vy * len;
+      const fade = Math.sin(p * Math.PI);
+      const g = ctx.createLinearGradient(hx, hy, tx, ty);
+      g.addColorStop(0, `rgba(255,255,255,${0.9 * fade})`);
+      g.addColorStop(0.3, `rgba(192,132,252,${0.45 * fade})`);
+      g.addColorStop(1, "rgba(59,107,255,0)");
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(hx, hy);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+    };
+
     const tick = (t: number) => {
       const dt = Math.min(64, t - (last || t));
       last = t;
       LAYERS.forEach((l, li) => {
         for (const s of layers[li]) {
-          s.x += l.drift * dt * 0.06;
+          s.x += l.drift * dt * 0.15;
           if (s.x > w + 2) s.x = -2;
         }
       });
       draw(t);
+      drawShot(t);
       raf = requestAnimationFrame(tick);
     };
 

@@ -1,10 +1,13 @@
 import { siteConfig } from "@/site.config";
 import PrimaryCta from "@/components/ui/PrimaryCta";
+import CountUp from "@/components/ui/CountUp";
 
 export function StatCard({ value, text }: { value: string; text: string }) {
   return (
     <div className="glass p-6">
-      <p className="font-heading text-[36px] font-bold leading-none tracking-[-0.02em] text-ink">{value}</p>
+      <p className="font-heading text-[36px] font-bold leading-none tracking-[-0.02em] text-ink">
+        <CountUp value={value} />
+      </p>
       <p className="mt-3 text-sec">{text}</p>
     </div>
   );

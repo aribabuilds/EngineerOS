@@ -7,6 +7,7 @@ import Starfield from "@/components/shell/Starfield";
 import StatusBar from "@/components/shell/StatusBar";
 import TrajectoryRail from "@/components/shell/TrajectoryRail";
 import Footer from "@/components/shell/Footer";
+import ScrollReveal from "@/components/shell/ScrollReveal";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="page">
           <StatusBar />
           <TrajectoryRail />
+          <ScrollReveal />
           {children}
           <Footer />
         </div>
