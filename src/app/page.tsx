@@ -28,7 +28,7 @@ export default function HomePage() {
         h1={h.h1}
         nebula="purple"
         backdrop={
-          <Ribbon className="right-[-24%] top-[4%] h-[640px] w-[640px] opacity-80 max-lg:right-[-40%] max-lg:top-[38%] max-lg:h-[460px] max-lg:w-[460px] max-lg:opacity-40" />
+          <Ribbon className="hero-ribbon" />
         }
         belowH1={
           <>

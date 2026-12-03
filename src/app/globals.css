@@ -624,6 +624,28 @@ h3,
   position: absolute;
   pointer-events: none;
 }
+/* Home hero placement: anchored to the content column (its centre is 50%),
+   not to the screen edge, so the ribbon sits behind the metric panels at
+   every width instead of drifting off the right edge on wide screens. The
+   max() keeps it clear of the headline column on narrower desktops. */
+.hero-ribbon {
+  top: 2%;
+  left: max(660px, calc(50% + 70px));
+  width: 600px;
+  height: 600px;
+  opacity: 0.8;
+}
+@media (max-width: 1023px) {
+  .hero-ribbon {
+    top: auto;
+    bottom: 6%;
+    left: 50%;
+    width: 420px;
+    height: 420px;
+    transform: translateX(-50%);
+    opacity: 0.35;
+  }
+}
 .ribbon-canvas {
   position: absolute;
   inset: 0;
