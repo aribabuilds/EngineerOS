@@ -49,7 +49,7 @@ export default function OfferComparePage() {
           <Nebula color="blue" className="right-[-15%] top-[30%] h-[520px] w-[700px] !opacity-[0.12]" />
           <GridFloor />
         </div>
-        <div className="container-x relative">
+        <div className="hero-in container-x relative">
           <p className="mono mb-6 flex flex-wrap gap-x-3 text-[14px]">
             <span className="font-bold text-[var(--blue-text)]">{h.bootCommand}</span>
             <span className="text-muted">{h.bootTagline}</span>

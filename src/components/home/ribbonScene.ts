@@ -210,11 +210,29 @@ export function mountRibbon(canvas: HTMLCanvasElement, onReady: () => void): () 
   let visible = true;
   let first = true;
   let last = performance.now();
+
+  // Pointer tilt: the ribbon leans gently towards the mouse.
+  const pointer = { x: 0, y: 0 };
+  const tilt = { x: 0, y: 0 };
+  const onPointer = (e: PointerEvent) => {
+    pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+  };
+  window.addEventListener("pointermove", onPointer, { passive: true });
+
+  // One full turn about every 18 seconds.
+  const SPIN = (Math.PI * 2) / 18000;
+  let spin = 0;
   const frame = (t: number) => {
     const dt = Math.min(64, t - last);
     last = t;
-    group.rotation.y += dt * 0.00012;
-    group.rotation.x = 0.32 + Math.sin(t * 0.00015) * 0.06;
+    spin += dt * SPIN;
+    tilt.x += (pointer.y * 0.18 - tilt.x) * 0.04;
+    tilt.y += (pointer.x * 0.35 - tilt.y) * 0.04;
+    group.rotation.y = spin + tilt.y;
+    group.rotation.x = 0.32 + Math.sin(t * 0.0006) * 0.1 + tilt.x;
+    // A slow float up and down.
+    group.position.y = Math.sin(t * 0.0009) * 0.14;
     renderer.render(scene, camera);
     if (first) {
       first = false;
@@ -243,6 +261,7 @@ export function mountRibbon(canvas: HTMLCanvasElement, onReady: () => void): () 
     io.disconnect();
     ro.disconnect();
     document.removeEventListener("visibilitychange", play);
+    window.removeEventListener("pointermove", onPointer);
     geometry.dispose();
     ribbon.material.dispose();
     halos.forEach((h) => h.material.dispose());

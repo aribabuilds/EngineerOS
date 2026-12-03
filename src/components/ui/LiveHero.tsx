@@ -55,7 +55,7 @@ export default function LiveHero({
       </div>
 
       <div className="container-x relative grid gap-12 lg:grid-cols-[minmax(0,600px)_minmax(0,380px)] lg:justify-between lg:gap-10">
-        <div className="min-w-0">
+        <div className="hero-in min-w-0">
           <p className="mono mb-6 flex flex-wrap gap-x-3 text-[14px]">
             <span className="font-bold text-[var(--blue-text)]">{boot}</span>
             <span className="text-muted">{tagline}</span>
@@ -71,7 +71,7 @@ export default function LiveHero({
             </div>
           ) : null}
         </div>
-        <div className="flex min-w-0 flex-col gap-3 lg:pt-2">{right}</div>
+        <div className="hero-in-right flex min-w-0 flex-col gap-3 lg:pt-2">{right}</div>
       </div>
     </section>
   );
